@@ -12,14 +12,48 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 
 | Domain | Group | Main yardstick | Second set | Status (30 Nov) |
 | --- | --- | --- | --- | --- |
-| Deep research | `deep_research` | **BrowseComp-Plus**: 830 BrowseComp questions over a fixed corpus of 100,195 documents; MIT | WideSearch: 200 breadth tasks, half in Chinese; live web; MIT | Building on a frozen web served inside the task |
-| Data analysis | new: data analysis | **DA-Code**: 479 tasks of wrangling, statistics, insight, machine learning and plotting in Python, SQL and Bash; deterministic checkers; MIT | KramaBench: 104 data-lake pipelines (partly model-judged) | Building |
-| Spreadsheets and office documents | new: office documents | **SpreadsheetBench Verified**: 400 expert-verified spreadsheet tasks from real forum requests, cell values checked after recalculation; CC BY-SA 4.0 | GDPval gold set: 220 deliverables across 44 occupations (documents, slides; judged) | Building |
-| Customer service | new: customer service | **τ³-bench**: 375 conversations under a written policy in airline, retail, telecom and banking, judged on the final database state; MIT | EnterpriseOps-Gym customer and IT service domains: SQL checks on the final state, no simulated user; Apache-2.0 | Queued (the simulated customer needs a model: the founder chooses which) |
-| Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots, root causes scored deterministically; CC-BY-4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Queued (our own list stays as its gap set) |
+| Deep research | `deep_research` | **BrowseComp-Plus**: 830 BrowseComp questions over a fixed corpus of 100,195 documents; MIT | WideSearch: 200 breadth tasks, half in Chinese; live web; MIT | Bank ready: 100 tuning and 50 held-out questions on a frozen web served inside each task, whose search reproduces the official BM25 ranking |
+| Data analysis | new: data analysis | **DA-Code**: 479 tasks of wrangling, statistics, insight, machine learning and plotting in Python, SQL and Bash; deterministic checkers; MIT | KramaBench: 104 data-lake pipelines (partly model-judged) | Bank ready: 80 tuning and 40 held-out tasks |
+| Spreadsheets and office documents | new: office documents | **SpreadsheetBench Verified**: 400 expert-verified spreadsheet tasks from real forum requests, cell values checked after recalculation; CC BY-SA 4.0 | GDPval gold set: 220 deliverables across 44 occupations (documents, slides; judged) | Bank ready: 80 tuning and 40 held-out tasks |
+| Customer service | new: customer service | **τ³-bench**: 375 conversations under a written policy in airline, retail, telecom and banking, judged on the final database state; MIT | EnterpriseOps-Gym customer and IT service domains: SQL checks on the final state, no simulated user; Apache-2.0 | Bank ready: 80 tuning and 40 held-out conversations; the simulated customer's and the judge's model and account are the founder's choice |
+| Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction's wording is still to settle (below) |
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
+
+## The banks as built (30 November)
+
+Each bank became task folders for our harness with a seeded split, stratified by the benchmark's own categories, and
+was validated without any model: the reference solution passes every sampled task, an untouched attempt fails every
+one, and on ten tuning tasks a planted wrong answer fails while the right answer written another honest way passes.
+We reran every validation ourselves before accepting a bank. What we changed or set aside, and why:
+
+- **DA-Code.** Two tuning tasks were replaced from the seeded reserve: one whose data carries its own non-commercial
+  terms, and one whose gold answer in the public archive predates the authors' later correction. The held-out part is
+  unchanged. Tasks keep the benchmark's limits (600 seconds, one CPU, 4 GB), so scores compare with published ones.
+- **SpreadsheetBench Verified.** Scores are cell values after LibreOffice converts both workbooks, which brings facts
+  any spreadsheet tool must respect: a function newer than Excel 2007 needs its `_xlfn.` prefix in the file (without
+  it, Excel and LibreOffice both show `#NAME?`); LibreOffice shows a formula's stored result instead of recomputing
+  it; LibreOffice 7.4 lacks XLOOKUP, FILTER, UNIQUE, SORT and LET, which 25.2 has. Three tuning tasks were replaced:
+  two that the untouched input passes, and one that no honest answer passes. Every remaining tuning task has an
+  honest way to pass.
+- **τ³-bench.** The adapter fetches the benchmark's newest code, now a later major version, so we pinned the v1.0.1
+  release the board uses and added that release's banking grading fix. As shipped, the adapter put the simulated
+  customer's API key into the agent's container, and the conversation it graded sat where the agent could rewrite it.
+  The key now reaches only the customer's service, and the record is written by that service and mounted read-only
+  for the agent; a forged record fails. The board's simulated customer is GPT-5.2 at low effort; a run of 80
+  conversations costs about 3.5 US dollars at list prices for the customer and the judge together.
+- **BrowseComp-Plus.** The frozen web serves the 100,195 documents at their own addresses, and its search is the
+  official Lucene BM25: its index statistics equal the published index's, and the served top five equals the official
+  top five, in order, for 20 of 20 tuning questions and for 10 of 10 queries with excluded words, `or` and `and`.
+  Building it showed two faults of our own frozen web, both fixed before any run: it dropped such words before
+  ranking, and a time filter emptied every result on an undated corpus. Our teams can open whole documents, while the
+  official default is search only; our numbers state that difference.
+- **ITBench-AA.** No adapter existed, so we wrote one. The official grader matches an agent's entity names to the
+  ground truth with a model; ours applies fixed rules taken from its grading prompt, with the same groups and the same
+  counting of false positives, so our scores compare with the board only approximately. The task text is published
+  on Artificial Analysis' website, whose terms allow personal, noncommercial use: before tuning on it we either use
+  our own wording or ask them.
 
 ## Considered and set aside for now
 
@@ -46,5 +80,8 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
   Replacing the official judge with another model breaks comparison with the public board.
 - **Ceilings and leaks.** Sets near their ceiling, or whose answers are recoverable (DABStep's hard set from public
   submissions), stop separating versions. We prefer the newest verified release of each set.
+- **Validation that cannot see inputs.** A reference solution that copies gold outputs proves the checker, not the
+  task's inputs. We also probe what the container holds and what the agent can read ([lessons](lessons.md), G14
+  and G15).
 - **The live web.** Every research set except BrowseComp-Plus uses the live web, so its answers drift; we measure on a
   fixed corpus first.

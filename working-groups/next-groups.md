@@ -34,7 +34,7 @@ Every new group starts from the same shape. Each choice names the ledger rows it
 7. **The person** (C8, H1, H3). Corrections become standing rules in files the owner reads. The owner asks only when
    the request leaves a choice that belongs to the person, and its profile and skill agree on when that is.
 8. **Cost** (E1 to E6). One stable prompt prefix per agent; clones share it; no token cut that breaks the cache.
-9. **Measured from the first run** (G1 to G13). The public benchmark split into a tuning and a held-out part, gap
+9. **Measured from the first run** (G1 to G16). The public benchmark split into a tuning and a held-out part, gap
    tasks of our own where users need what the benchmark does not measure, the default software team as a control on
    the same tasks at the same time, and the instrument's resolution stated before the first lever.
 
@@ -95,16 +95,17 @@ Each starts at version 0.1 and stays out of the product until its first measurem
 ## Public yardsticks for the groups we already have
 
 - **Deep research:** BrowseComp-Plus, 100 tuning questions and 50 held out, with its corpus served as a frozen web
-  inside each task (the frozen web is built and validated on a small corpus; the benchmark's own corpus is being
-  loaded); our own exact-match check is deterministic, the official judge needs a model. WideSearch next, for breadth
-  and Chinese.
+  inside each task, whose search reproduces the official BM25 ranking; our own exact-match check is deterministic,
+  the official judge needs a model. WideSearch next, for breadth and Chinese.
 - **Deployment and operations:** the 40 public incident snapshots of ITBench-AA (24 tuning, 16 held out), beside our
   own list of real jobs, which stays as the gap set.
 - **Software development:** Terminal-Bench 4.1 stays; SWE-rebench's refreshed tasks as a cheaper check.
 
 ## What waits
 
-- No model has run any of these yet: every first run waits for the end of a hold on model use (30 November).
+- Every bank is built and validated (see [benchmarks](benchmarks.md), "The banks as built"), but no model has run
+  any of them yet: every first run waits for the end of a hold on model use (30 November).
 - For the founder: the simulated customer's model and account (τ³-bench), and the judge model for BrowseComp-Plus's
-  official score and WideSearch's free-text columns.
+  official score and WideSearch's free-text columns, and whether ITBench-AA's instruction keeps Artificial
+  Analysis' published wording (with their consent) or takes our own.
 - Later groups and their candidate benchmarks are in [benchmarks](benchmarks.md).
