@@ -118,7 +118,9 @@ against the same control in the same round:
 | Prototypes of about three screens, carrying two content blocks in the idea's own container | -0.02 | judged the template less often (50% against 65%); scores flat |
 
 A browser page check added to the skill (sideways scroll, small text, contrast, cut text, script errors) shipped as
-studio 2.5, tied 2.1 on the group's list, and was taken back out: the agents ran it in 1 of 24 trials.
+studio 2.5, tied 2.1 on the group's list, and was taken back out. (Corrected on 30 November: this note said the
+agents ran it in 1 of 24 trials. They ran it in every trial; the count came from a log that cuts each line at about
+120 characters, before the script's name. See [lessons](lessons.md), F3.)
 
 ### What the judges' sheets say
 

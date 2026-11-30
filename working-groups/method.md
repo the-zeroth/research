@@ -83,8 +83,11 @@ The rule we use to screen a lever before spending runs on it, learned from the f
 - **Words that name a step of the workflow leak.** A paragraph meant for one decision changes others: the word
   "brief" in a counting rule made the deployment group's orchestrator hand work off where it used to do it itself,
   and the hand-off path is where a guard task broke.
-- **Agents seldom run the tools a skill offers.** A page-check script added to the front-end skill ran in 1 of 24
-  trials; a sentence with a bar to meet moved behaviour more often than a tool to call.
+- **Agents act on their node's own steps and on what a tool prints.** A page-check script added to the front-end
+  skill ran in every trial that had it (an earlier version of this note said 1 of 24: that count came from a log
+  that cuts each line before the script's name). An option described only in the skill's text was used 0 of 7
+  times until the check printed the hint in its own output, and an instruction to start a separate checker agent
+  never fired. See [lessons](lessons.md), C7 and F3.
 - **Structure moves work; wording seldom does.** Separate minds (agents started without the lead's context) and
   artifacts reused instead of rebuilt changed results; descriptions of what to avoid did not.
 
@@ -95,4 +98,5 @@ The rule we use to screen a lever before spending runs on it, learned from the f
 | Front-end design | `frontend_design_studio`, and the default lead for site work | creativity research in progress; studio not yet published | [frontend-design.md](frontend-design.md) |
 | Deployment and operations | `site_deployment_ops` | 1.15 shipped and published; levers paused | [deployment-ops.md](deployment-ops.md) |
 | Software development | `polished_software_dev` | task list and baseline built; waiting for its next version | [software-development.md](software-development.md) |
-| Deep research | `deep_research` | task pool being drafted | — |
+| Deep research | `deep_research` | from 30 November measured on BrowseComp-Plus; task bank being built | [next-groups.md](next-groups.md) |
+| Data analysis, office documents, customer service | new | 30 November: starting structures and task banks being built | [next-groups.md](next-groups.md) |
