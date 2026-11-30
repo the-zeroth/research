@@ -51,9 +51,12 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   official default is search only; our numbers state that difference.
 - **ITBench-AA.** No adapter existed, so we wrote one. The official grader matches an agent's entity names to the
   ground truth with a model; ours applies fixed rules taken from its grading prompt, with the same groups and the same
-  counting of false positives, so our scores compare with the board only approximately. The task text is published
-  on Artificial Analysis' website, whose terms allow personal, noncommercial use: before tuning on it we either use
-  our own wording or ask them.
+  counting of false positives, so our scores compare with the board only approximately. We checked that each root
+  cause can be found in its snapshot: in 22 of the 24 tuning incidents an object in the data maps onto it, in one
+  only its namespace does, and in one tuning incident (a chaos experiment the snapshot does not hold) and one
+  held-out incident it never appears, so under fixed rules no honest answer scores there; we read tuning results
+  with and without that incident. The task text is published on Artificial Analysis' website, whose terms allow
+  personal, noncommercial use: before tuning on it we either use our own wording or ask them.
 
 ## Considered and set aside for now
 
