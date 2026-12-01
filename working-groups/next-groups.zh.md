@@ -93,6 +93,6 @@
 
 - 每个题库都已建好并验证过（见[基准测试](benchmarks.zh.md)的“题库建成情况”），但都还没有用任何模型跑过：
   每一次首次运行，都要等模型使用的暂停结束（11 月 30 日）。
-- 留给创始人的：模拟客户的模型和账号（τ³-bench），BrowseComp-Plus 官方评分和 WideSearch 自由文本列所用的评委模型，
-  以及 ITBench-AA 的题面是沿用 Artificial Analysis 发布的措辞（征得他们同意），还是改用我们自己的。
+- 留给创始人的：模拟客户的模型和账号（τ³-bench），以及 BrowseComp-Plus 官方评分和 WideSearch 自由文本列所用的
+  评委模型。
 - 以后的工作组及其候选基准测试，见[基准测试](benchmarks.zh.md)。

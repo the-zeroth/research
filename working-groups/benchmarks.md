@@ -16,7 +16,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Data analysis | new: data analysis | **DA-Code**: 479 tasks of wrangling, statistics, insight, machine learning and plotting in Python, SQL and Bash; deterministic checkers; MIT | KramaBench: 104 data-lake pipelines (partly model-judged) | Bank ready: 80 tuning and 40 held-out tasks |
 | Spreadsheets and office documents | new: office documents | **SpreadsheetBench Verified**: 400 expert-verified spreadsheet tasks from real forum requests, cell values checked after recalculation; CC BY-SA 4.0 | GDPval gold set: 220 deliverables across 44 occupations (documents, slides; judged) | Bank ready: 80 tuning and 40 held-out tasks |
 | Customer service | new: customer service | **τ³-bench**: 375 conversations under a written policy in airline, retail, telecom and banking, judged on the final database state; MIT | EnterpriseOps-Gym customer and IT service domains: SQL checks on the final state, no simulated user; Apache-2.0 | Bank ready: 80 tuning and 40 held-out conversations; the simulated customer's and the judge's model and account are the founder's choice |
-| Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction's wording is still to settle (below) |
+| Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction is in our own words (below) |
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
@@ -55,8 +55,9 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   cause can be found in its snapshot: in 22 of the 24 tuning incidents an object in the data maps onto it, in one
   only its namespace does, and in one tuning incident (a chaos experiment the snapshot does not hold) and one
   held-out incident it never appears, so under fixed rules no honest answer scores there; we read tuning results
-  with and without that incident. The task text is published on Artificial Analysis' website, whose terms allow
-  personal, noncommercial use: before tuning on it we either use our own wording or ask them.
+  with and without that incident. The task text Artificial Analysis published sits on their website, whose terms
+  allow personal, noncommercial use, so our tasks state the same task, data and answer format in our own words;
+  that costs some comparability with their board, which was only approximate already.
 
 ## Considered and set aside for now
 

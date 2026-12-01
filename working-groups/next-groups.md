@@ -106,6 +106,5 @@ Each starts at version 0.1 and stays out of the product until its first measurem
 - Every bank is built and validated (see [benchmarks](benchmarks.md), "The banks as built"), but no model has run
   any of them yet: every first run waits for the end of a hold on model use (30 November).
 - For the founder: the simulated customer's model and account (τ³-bench), and the judge model for BrowseComp-Plus's
-  official score and WideSearch's free-text columns, and whether ITBench-AA's instruction keeps Artificial
-  Analysis' published wording (with their consent) or takes our own.
+  official score and WideSearch's free-text columns.
 - Later groups and their candidate benchmarks are in [benchmarks](benchmarks.md).
