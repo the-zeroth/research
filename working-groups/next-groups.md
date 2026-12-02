@@ -4,8 +4,8 @@
 
 Written on 30 November 2026, when the founder asked that the next working groups be prepared before any of them runs:
 each with its task bank (a public benchmark first, see [benchmarks](benchmarks.md)) and a first structure built from
-what our experiments taught us ([lessons](lessons.md)). Nothing here has been measured yet; every structure below is a
-starting point that its benchmark will judge.
+what our experiments taught us ([lessons](lessons.md)). Every structure below is a starting point that its benchmark
+judges; the first measurements are under "First passes and first changes".
 
 ## The starter structure
 
@@ -92,6 +92,44 @@ Each starts at version 0.1 and stays out of the product until its first measurem
   skill holds on τ³-bench, that group can take it.
 - **First lever to screen:** the agent at maximum effort instead of the planning slot's (D2).
 
+## First passes and first changes (2 December)
+
+Each bank's tuning part ran once per task with the group and with the default team (the general lead that takes
+any task no group claims), on the same model and build, at the same time. Repeats are running so that every task
+gets three attempts in each arm; the numbers below move until they end.
+
+- **Data analysis, DA-Code (80 tasks):** 42.6 points against 38.5 (37 against 34 full marks). Three of the 4.1
+  points came from charts: the default lead drew on a figure object the benchmark's checker cannot see. About half
+  of the group's lost points are out of reach of any general change (gold answers that contradict their own request
+  or files, and conventions the request leaves open). What was within reach was mechanical: prediction tasks ending
+  with no predictions file (B5), a slow join check (F8), and two tasks whose request described data the folder did
+  not hold, where the analyst fetched the described data from the web instead of building what the folder's
+  template defines. Version 0.2 rebuilds the join check (direction-free) and adds three rules, each fired by a
+  signal: write the complete predictions file from a quick model before trying better ones (a test set to predict);
+  work from the supplied data and build what the folder defines (the analyst finds the folder holds other data);
+  draw a requested chart alone on one axes (a chart requested).
+- **Office documents, SpreadsheetBench Verified (80 tasks):** on the 27 tasks both arms had finished, 25 against 25
+  full marks with the same two failures, at 1.5 times the minutes and 1.8 times the cost (F9). Version 0.2 keeps the
+  comparison with the original file for every workbook, recalculates only when the cells written hold formulas or
+  formulas read changed cells, and renders a workbook only when the request asks how it looks.
+- **Customer service, τ³-bench (80 conversations):** on 50 paired conversations 38 against 39. Every loss is a write
+  to the business's database that is missing, wrong or extra; none is a wrong message. The group's agent thought less
+  than the default lead (D6) and handed off more (in 17 of 50 conversations against 11), and two of its losses
+  followed single lines of its own skill: "what the customer says alone is a claim to check" turned a record no tool
+  reached into a refusal, and "a yes to something else is not a yes to this" made it ask again after a yes until the
+  customer withdrew. In banking the knowledge-base results were mostly out of view in both arms (F7). Version 0.2
+  moves the agent to the coding slot; 0.3 also removes those lines, the after-conversation summary and the hand-off
+  as a named way to close a request, adding no words.
+- **Deployment and operations, ITBench-AA (24 incidents):** a mean 0.394 against 0.389, 7 full marks each. Version
+  1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
+  configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong
+  before the incident stays out.
+- **Deep research, BrowseComp-Plus (100 questions):** level so far.
+
+Each new version's rule was written down before it ran: the gain it must show (in score, or in time and cost at
+equal score), a test that the gain is beyond chance, and guards on what it should not touch. A version kept that
+way then takes the held-out part, read as sums.
+
 ## Public yardsticks for the groups we already have
 
 - **Deep research:** BrowseComp-Plus, 100 tuning questions and 50 held out, with its corpus served as a frozen web
@@ -103,8 +141,11 @@ Each starts at version 0.1 and stays out of the product until its first measurem
 
 ## What waits
 
-- Every bank is built and validated (see [benchmarks](benchmarks.md), "The banks as built"), but no model has run
-  any of them yet: every first run waits for the end of a hold on model use (30 November).
-- For the founder: the simulated customer's model and account (τ³-bench), and the judge model for BrowseComp-Plus's
-  official score and WideSearch's free-text columns.
+- Repeats on every bank, then each new version beside its control (rules above), then the held-out parts, read as
+  sums, for the versions that pass.
+- Host fixes outside the groups: MCP results shown whole (F7) and the time left shown to the agent (B5). They touch
+  every group and are measured on all teams at once.
+- τ³-bench's simulated customer is the public board's model (GPT-5.2 at low effort) and the judge of its
+  natural-language assertions GPT-4.1, on one fixed account for all our runs.
+- For the founder: the judge model for BrowseComp-Plus's official score and WideSearch's free-text columns.
 - Later groups and their candidate benchmarks are in [benchmarks](benchmarks.md).

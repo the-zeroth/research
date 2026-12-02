@@ -89,3 +89,6 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   and G15).
 - **The live web.** Every research set except BrowseComp-Plus uses the live web, so its answers drift; we measure on a
   fixed corpus first.
+- **What a checker reads.** DA-Code's chart checker reads the figure the plotting library holds as current; a chart
+  drawn on a separate figure object, or with its legend on an extra axes, scores zero however right it looks. Three of
+  the 4.1 points between the data group and the default team on the first pass came from this.
