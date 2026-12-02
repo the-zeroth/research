@@ -108,11 +108,13 @@ gets three attempts in each arm; the numbers below move until they end.
   signal: write the complete predictions file from a quick model before trying better ones (a test set to predict);
   work from the supplied data and build what the folder defines (the analyst finds the folder holds other data);
   draw a requested chart alone on one axes (a chart requested).
-- **Office documents, SpreadsheetBench Verified (80 tasks):** on the 27 tasks both arms had finished, 25 against 25
-  full marks with the same two failures, at 1.5 times the minutes and 1.8 times the cost (F9). Version 0.2 keeps the
+- **Office documents, SpreadsheetBench Verified (80 tasks):** 72 against 72 (one task won each way), at a median 9.0
+  against 5.6 minutes and 1.6 times the cost; 42 of its 80 runs reached the 9-minute stop, most with the answer
+  already written (F9). Version 0.2 keeps the
   comparison with the original file for every workbook, recalculates only when the cells written hold formulas or
   formulas read changed cells, and renders a workbook only when the request asks how it looks.
-- **Customer service, τ³-bench (80 conversations):** on 50 paired conversations 38 against 39. Every loss is a write
+- **Customer service, τ³-bench (80 conversations):** 68 against 68 (five won each way): airline and telecom solved in
+  both arms, banking 11 against 13 of 21, retail 22 against 20 of 24. In the first 50 conversations every loss is a write
   to the business's database that is missing, wrong or extra; none is a wrong message. The group's agent thought less
   than the default lead (D6) and handed off more (in 17 of 50 conversations against 11), and two of its losses
   followed single lines of its own skill: "what the customer says alone is a claim to check" turned a record no tool
