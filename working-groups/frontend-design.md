@@ -205,12 +205,18 @@ passed had done so); contracts telling the team to test every ask in every state
 look ([lessons](lessons.md), C10). An earlier comparison had blamed the page check for this miss; a control run at the
 same time showed the shipped version missing it too (0 of 6).
 
-Running on 2 December: a ledger arm. The director first writes down every ask of the brief and of each material it
+On 2 December, a ledger arm. The director first writes down every ask of the brief and of each material it
 names, with its quote, its source and the state it applies in; the implementer and the reviewer check each line in
-the running app. It runs beside the page check and the shipped version, all three rebuilt on the version that keeps
-viewed images in place ([lessons](lessons.md), E7), plus six more trials of that task for the ledger and the page
-check. The rule was written before the run: the ledger replaces the page check as the candidate only if it passes at
-least as many trials, misses fewer asks, and no task falls.
+the running app, and an unmet line sends the work back. It ran beside the page check and the version without it, all
+three rebuilt on the version that keeps viewed images in place ([lessons](lessons.md), E7), plus six more trials of
+that task for the ledger and the page check. The rule was written before the run: the ledger replaces the page check
+as the candidate only if it passes at least as many trials, misses fewer asks, and no task falls. It did all three:
+16 of 18 against 15 of 18 (and 6 of 12 without the page check); trials with a missed ask, 2 of 24 against 8 of 24
+(one-sided Fisher p 0.04); that task's page stayed open to a signed-out visitor in 9 of 9 trials against 2 of 9
+(p 0.001). It costs about a fifth more per list trial and the same on that task. The page check's own gain held on
+the new base (15 of 18 against 6 of 12, p 0.06): five of the six failing trials without it failed on text size or
+cut labels. The ledger's gate, the readable list twice and the held-out task once, is running as studio 2.7
+([lessons](lessons.md), C11).
 
 ## What we take from it
 
