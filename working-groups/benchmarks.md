@@ -90,6 +90,7 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | ITBench-AA (24 x 3) | `site_deployment_ops` 1.16 against 1.15 | mean 0.449, 27 full of 72 | mean 0.382, 22 full of 72 | 7 better, 0 worse (one-sided sign test p 0.008) | Passes its rule; our own operations list as a guard, then the held-out part |
 | DA-Code (80 x 3) | `data_analysis` 0.2 against 0.1 | mean 0.574, 111 full of 240 | mean 0.512, 106 full of 240 | 15 higher, 7 lower (one-sided sign test p 0.067) | Passes its rule and is the group's base; the held-out part waits on the host change below |
 | DA-Code (80 x 2) | the default team told the run's time limit, against without | mean 0.563, 74 full of 160 | mean 0.492, 70 full of 160 | 12 higher, 6 lower (p 0.12) | Passes its rule; SpreadsheetBench as a guard; merging is the founder's call |
+| SpreadsheetBench Verified (80 x 3) | `office_documents` 0.2 against 0.1 | 199 full of 222 graded; median 9.07 minutes, $0.27 a task | 195 full of 218; median 9.12 minutes, $0.35 | 6 higher, 3 lower | Not kept: its rule needed 20% less time |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median

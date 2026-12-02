@@ -118,6 +118,10 @@ gets three attempts in each arm; the numbers below move until they end.
   already written (F9). Version 0.2 keeps the
   comparison with the original file for every workbook, recalculates only when the cells written hold formulas or
   formulas read changed cells, and renders a workbook only when the request asks how it looks.
+  On the 80 tuning tasks, three attempts each beside 0.1, 0.2 kept full marks level and cost 23% less but ran as
+  long (a median 9.07 against 9.12 minutes): the formula gate fires on most workbooks, and the skill itself had the
+  specialist install the office suite and wait for it (F9), so it was not kept. Version 0.3 does not install the suite
+  to check its own work and is measured beside the default team.
 - **Customer service, τ³-bench (80 conversations):** 68 against 68 (five won each way): airline and telecom solved in
   both arms, banking 11 against 13 of 21, retail 22 against 20 of 24. In the first 50 conversations every loss is a write
   to the business's database that is missing, wrong or extra; none is a wrong message. The group's agent thought less
