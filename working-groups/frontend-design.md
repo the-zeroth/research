@@ -224,6 +224,12 @@ A worry was that a list of asks would make original work stiffer. The same studi
 built twelve original sites each from three fresh briefs, judged blind by Opus jurors. The list's side came out
 +0.61 overall (SE 0.46; creativity +0.26, design +0.15), at the same cost per build. It costs original work
 nothing; the small lead is within the bench's resolution.
+Later on 2 December the list's last four readable tasks were packaged (panorama directions, a signed-out first
+screen, colour systems, and small type with hidden features), and the shipped studio ran each twice. It passed
+three, one of them only after the board check was corrected (G21 in [lessons](lessons.md)), and failed the
+small-type task in both runs: they left sentences and buttons at the bottom step of the type scale on most pages,
+where the accepted result raised the whole scale a step (G22 on that gate's number). The record now covers all
+ten readable tasks at a mean of 0.900, and that task is where the list has room again.
 
 ## What we take from it
 
