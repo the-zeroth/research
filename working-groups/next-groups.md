@@ -131,6 +131,10 @@ gets three attempts in each arm; the numbers below move until they end.
   customer withdrew. In banking the knowledge-base results were mostly out of view in both arms (F7). Version 0.2
   moves the agent to the coding slot; 0.3 also removes those lines, the after-conversation summary and the hand-off
   as a named way to close a request, adding no words.
+  On the 80 tuning conversations, two attempts each against 0.1's four, 0.2 scored a mean 0.844 against 0.820 (18
+  higher, 9 lower, sign test p 0.06), short of the 0.03 its rule asked, and handed off where the gold has no hand-off
+  in 9% of conversations against 16%; 0.3 fell in retail (0.79 against 0.91), so the lines it removed carried retail
+  (C14). Neither was kept; 0.1 stays the base.
 - **Deployment and operations, ITBench-AA (24 incidents):** a mean 0.394 against 0.389, 7 full marks each. Version
   1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
   configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong
@@ -143,6 +147,9 @@ gets three attempts in each arm; the numbers below move until they end.
 - **Deep research, BrowseComp-Plus (100 questions):** 67 against 73, seven questions lost and one won. Its
   orchestrator thought less than the default lead (D6); delegation was not the cause. Version 3.1 moves the
   orchestrator to the coding slot and changes nothing else.
+  Against 3.0's three attempts a question, 3.1 scored a mean 0.685 against 0.677 (7 questions each way) at 1.37
+  times the cost and was not kept; with repeats the default team's lead shrank to 0.693 against 0.677, so most of
+  the first pass's gap was draws (D6).
 
 Each new version's rule was written down before it ran: the gain it must show (in score, or in time and cost at
 equal score), a test that the gain is beyond chance, and guards on what it should not touch. A version kept that

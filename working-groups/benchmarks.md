@@ -92,6 +92,9 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | DA-Code (80 x 2) | the default team told the run's time limit, against without | mean 0.563, 74 full of 160 | mean 0.492, 70 full of 160 | 12 higher, 6 lower (p 0.12) | Passes its rule and its SpreadsheetBench guard below; merging is the founder's call |
 | SpreadsheetBench Verified (80 x 2) | the same, as a guard | mean 0.906, 145 full of 160; median 6.35 minutes, $0.218 a trial | mean 0.913, 146 full of 160; median 6.66 minutes, $0.217 | 0 higher, 1 lower (by one attempt) | Holds: not lower beyond its 0.02 margin or by the sign test; time and cost within 10% |
 | SpreadsheetBench Verified (80 x 3) | `office_documents` 0.2 against 0.1 | 199 full of 222 graded; median 9.07 minutes, $0.27 a task | 195 full of 218; median 9.12 minutes, $0.35 | 6 higher, 3 lower | Not kept: its rule needed 20% less time |
+| τ³-bench (80 x 2) | `customer_service` 0.2 against 0.1 (four attempts a task) | mean 0.844, 135 passed of 160 | mean 0.820, 255 of 312 | 18 higher, 9 lower (p 0.06) | Not kept: its rule needed 0.03 more |
+| τ³-bench (80 x 2) | `customer_service` 0.3 against 0.1 | mean 0.813, 130 of 160 | the same | 13 higher, 13 lower | Not kept: retail 0.79 against 0.91, below its guard |
+| BrowseComp-Plus (100 x 2) | `deep_research` 3.1 against 3.0 (three attempts a question) | mean 0.685, 137 correct of 199 | mean 0.677, 203 of 300 | 7 higher, 7 lower | Not kept: level, at 1.37 times the cost |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median
@@ -101,6 +104,12 @@ Both DA-Code gains came from prediction tasks: runs ending without a predictions
 against 22 for 0.2; 0 of 26 against 17 for the default team told its time limit), while the tasks outside
 prediction and charts moved +0.018 and +0.005. 0.2 cost 0.20 against 0.22 US dollars a trial at a median 5.3
 against 5.0 minutes; the default team told its time limit 0.199 against 0.193 dollars and 5.7 against 5.5 minutes.
+
+With repeats, the first passes' gaps to the default team narrowed. On BrowseComp-Plus the default team scored a mean
+0.693 against 3.0's 0.677 over two to three attempts a question (8 higher, 5 lower, p 0.29), not the 73 against 67
+of one attempt; on τ³-bench 0.833 against 0.1's 0.820 (18 higher, 13 lower). Customer service 0.2 handed off where
+the gold has no hand-off in 9% of its conversations, against 16% for 0.1 and 11% for the default team, and took a
+median 9.2 minutes against 6.3.
 
 ## Considered and set aside for now
 
