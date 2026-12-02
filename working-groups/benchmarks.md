@@ -80,6 +80,19 @@ retail tasks carry the comparison. SpreadsheetBench's tuning part is at 90% in b
 judged there on time and cost at equal marks. Why each group lost what it lost, and what its next version changes:
 [next groups](next-groups.md).
 
+## Versions after the first passes
+
+Each new version runs at the same time as the version before it, on the same tuning tasks and build, against a rule
+written down before the run ([next groups](next-groups.md)). Results as they land:
+
+| Bank (tuning tasks x attempts) | Version against the one before | New | Before | Paired by task | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| ITBench-AA (24 x 3) | `site_deployment_ops` 1.16 against 1.15 | mean 0.449, 27 full of 72 | mean 0.382, 22 full of 72 | 7 better, 0 worse (one-sided sign test p 0.008) | Passes its rule; our own operations list as a guard, then the held-out part |
+
+1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
+while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median
+minutes 8.3 against 8.6.
+
 ## Considered and set aside for now
 
 - **Legal**: Harvey LAB (2,010 legal deliverables, MIT, far from saturated: the best GPT model scored about 5% on the
