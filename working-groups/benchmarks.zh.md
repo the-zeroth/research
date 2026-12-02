@@ -63,9 +63,10 @@
 | DA-Code（80） | `data_analysis` 0.1 | 42.6 分，满分 37 | 38.5 分，满分 34 | 4.6 / 4.0 | 0.23 / 0.22 |
 | SpreadsheetBench Verified（80） | `office_documents` 0.1 | 72 | 72 | 9.0 / 5.6 | 0.38 / 0.23 |
 | τ³-bench（80） | `customer_service` 0.1 | 68 | 68 | 4.2 / 5.3 | 0.52 / 0.59 |
-| BrowseComp-Plus（100） | `deep_research` 3.0 | 运行中 | 运行中 | | |
+| BrowseComp-Plus（100） | `deep_research` 3.0 | 67 | 73 | 3.2 / 4.5 | 0.54 / 0.59 |
 
-还没有哪个工作组超出偶然地领先（按题配对：τ³-bench 各赢 5 题，SpreadsheetBench 各赢 1 题，DA-Code 6 对 4）。
+还没有哪个工作组超出偶然地领先，深度研究组还落后：67 对 73，输 7 题、赢 1 题（精确 p 0.07）。
+其余按题配对：τ³-bench 各赢 5 题，SpreadsheetBench 各赢 1 题，DA-Code 6 对 4。
 τ³-bench 的航空和电信调优题两组全部做对，比较只落在银行和零售题上。SpreadsheetBench 的调优部分两组都在 90%，
 办公文档组在那里比的是分数相同时的用时和成本。每个工作组输在哪里、下一版改什么，见[接下来的工作组](next-groups.zh.md)。
 

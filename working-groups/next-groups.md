@@ -126,7 +126,9 @@ gets three attempts in each arm; the numbers below move until they end.
   1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
   configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong
   before the incident stays out.
-- **Deep research, BrowseComp-Plus (100 questions):** level so far.
+- **Deep research, BrowseComp-Plus (100 questions):** 67 against 73, seven questions lost and one won. Its
+  orchestrator thought less than the default lead (D6); delegation was not the cause. Version 3.1 moves the
+  orchestrator to the coding slot and changes nothing else.
 
 Each new version's rule was written down before it ran: the gain it must show (in score, or in time and cost at
 equal score), a test that the gain is beyond chance, and guards on what it should not touch. A version kept that

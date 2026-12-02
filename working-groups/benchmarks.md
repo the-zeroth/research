@@ -71,10 +71,11 @@ about 0.02 US dollars a conversation).
 | DA-Code (80) | `data_analysis` 0.1 | 42.6 points, 37 full | 38.5 points, 34 full | 4.6 / 4.0 | 0.23 / 0.22 |
 | SpreadsheetBench Verified (80) | `office_documents` 0.1 | 72 | 72 | 9.0 / 5.6 | 0.38 / 0.23 |
 | τ³-bench (80) | `customer_service` 0.1 | 68 | 68 | 4.2 / 5.3 | 0.52 / 0.59 |
-| BrowseComp-Plus (100) | `deep_research` 3.0 | running | running | | |
+| BrowseComp-Plus (100) | `deep_research` 3.0 | 67 | 73 | 3.2 / 4.5 | 0.54 / 0.59 |
 
-No group is ahead beyond chance yet (paired by task: τ³-bench five tasks each way, SpreadsheetBench one each way,
-DA-Code six against four). Both arms solve every airline and telecom tuning task of τ³-bench, so its banking and
+No group is ahead beyond chance yet, and deep research is behind: 67 against 73, seven questions lost and one won
+(exact p 0.07). Paired by task elsewhere: τ³-bench five tasks each way, SpreadsheetBench one each way, DA-Code six
+against four. Both arms solve every airline and telecom tuning task of τ³-bench, so its banking and
 retail tasks carry the comparison. SpreadsheetBench's tuning part is at 90% in both arms, so the office group is
 judged there on time and cost at equal marks. Why each group lost what it lost, and what its next version changes:
 [next groups](next-groups.md).
