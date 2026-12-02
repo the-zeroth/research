@@ -220,6 +220,10 @@ readable, the held-out run too), and the ledger shipped and was published as stu
 C11). Across the rerun, the extra runs of that task and the gate, the ledger's studio passed 32 of 36 list trials.
 The readable list is now saturated for this group: a later polish lever needs a harder measure, or can only show
 itself as a cost cut with the missed-ask count as its guard.
+A worry was that a list of asks would make original work stiffer. The same studio, with and without the list,
+built twelve original sites each from three fresh briefs, judged blind by Opus jurors. The list's side came out
++0.61 overall (SE 0.46; creativity +0.26, design +0.15), at the same cost per build. It costs original work
+nothing; the small lead is within the bench's resolution.
 
 ## What we take from it
 
