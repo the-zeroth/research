@@ -215,8 +215,11 @@ as the candidate only if it passes at least as many trials, misses fewer asks, a
 (one-sided Fisher p 0.04); that task's page stayed open to a signed-out visitor in 9 of 9 trials against 2 of 9
 (p 0.001). It costs about a fifth more per list trial and the same on that task. The page check's own gain held on
 the new base (15 of 18 against 6 of 12, p 0.06): five of the six failing trials without it failed on text size or
-cut labels. The ledger's gate, the readable list twice and the held-out task once, is running as studio 2.7
-([lessons](lessons.md), C11).
+cut labels. The ledger's gate, the readable list twice and the held-out task once, passed every trial (12 of 12
+readable, the held-out run too), and the ledger shipped and was published as studio 2.7 ([lessons](lessons.md),
+C11). Across the rerun, the extra runs of that task and the gate, the ledger's studio passed 34 of 38 list trials.
+The readable list is now saturated for this group: a later polish lever needs a harder measure, or can only show
+itself as a cost cut with the missed-ask count as its guard.
 
 ## What we take from it
 
