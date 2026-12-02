@@ -137,8 +137,9 @@ gets three attempts in each arm; the numbers below move until they end.
   before the incident stays out. On the 24 tuning incidents, three attempts each beside 1.15 at the same time, 1.16
   scored a mean 0.449 against 0.382, with full marks 27 against 22 of 72, better on 7 incidents and worse on none
   (sign test p 0.008). It listed less (false positives a trial 0.85 against 1.74) and found every cause as often as
-  before (39 against 38 trials), so named symptoms in place of the change stay open (C12). It now takes our own
-  operations list as a guard, then the held-out part.
+  before (39 against 38 trials), so named symptoms in place of the change stay open (C12). It then passed our own
+  operations list as a guard (0.950 against 0.912) and both held-out parts (6 of 10 as before; 29 against 27 of 48
+  full marks on ITBench-AA's 16 held-out incidents), and shipped.
 - **Deep research, BrowseComp-Plus (100 questions):** 67 against 73, seven questions lost and one won. Its
   orchestrator thought less than the default lead (D6); delegation was not the cause. Version 3.1 moves the
   orchestrator to the coding slot and changes nothing else.
