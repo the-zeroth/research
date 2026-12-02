@@ -108,6 +108,11 @@ gets three attempts in each arm; the numbers below move until they end.
   signal: write the complete predictions file from a quick model before trying better ones (a test set to predict);
   work from the supplied data and build what the folder defines (the analyst finds the folder holds other data);
   draw a requested chart alone on one axes (a chart requested).
+  On the 80 tuning tasks, three attempts each beside 0.1 at the same time, 0.2 scored a mean 0.574 against 0.512 (15
+  tasks higher, 7 lower, sign test p 0.067); the prediction rule did the work (no predictions file in 0 of 39
+  prediction runs against 22) and the chart rule moved nothing visible (C13). Telling every team its time limit gave
+  the default team the same prediction gain (0.563 against 0.492, B6), so the group's held-out check waits until both
+  arms carry that host change (G20).
 - **Office documents, SpreadsheetBench Verified (80 tasks):** 72 against 72 (one task won each way), at a median 9.0
   against 5.6 minutes and 1.6 times the cost; 42 of its 80 runs reached the 9-minute stop, most with the answer
   already written (F9). Version 0.2 keeps the
@@ -151,8 +156,9 @@ way then takes the held-out part, read as sums.
 
 - Repeats on every bank, then each new version beside its control (rules above), then the held-out parts, read as
   sums, for the versions that pass.
-- Host fixes outside the groups: MCP results shown whole (F7) and the time left shown to the agent (B5). They touch
-  every group and are measured on all teams at once.
+- Host fixes outside the groups, measured on the default team: the time left shown to the agent (B5) passed on DA-Code
+  (B6) and runs on SpreadsheetBench as a guard; MCP results shown whole (F7) is being measured on τ³-bench. Merging
+  either is the founder's call.
 - τ³-bench's simulated customer is the public board's model (GPT-5.2 at low effort) and the judge of its
   natural-language assertions GPT-4.1, on one fixed account for all our runs.
 - For the founder: the judge model for BrowseComp-Plus's official score and WideSearch's free-text columns.

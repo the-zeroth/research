@@ -88,10 +88,17 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | Bank (tuning tasks x attempts) | Version against the one before | New | Before | Paired by task | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | ITBench-AA (24 x 3) | `site_deployment_ops` 1.16 against 1.15 | mean 0.449, 27 full of 72 | mean 0.382, 22 full of 72 | 7 better, 0 worse (one-sided sign test p 0.008) | Passes its rule; our own operations list as a guard, then the held-out part |
+| DA-Code (80 x 3) | `data_analysis` 0.2 against 0.1 | mean 0.574, 111 full of 240 | mean 0.512, 106 full of 240 | 15 higher, 7 lower (one-sided sign test p 0.067) | Passes its rule and is the group's base; the held-out part waits on the host change below |
+| DA-Code (80 x 2) | the default team told the run's time limit, against without | mean 0.563, 74 full of 160 | mean 0.492, 70 full of 160 | 12 higher, 6 lower (p 0.12) | Passes its rule; SpreadsheetBench as a guard; merging is the founder's call |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median
 minutes 8.3 against 8.6.
+
+Both DA-Code gains came from prediction tasks: runs ending without a predictions file fell to none (0 of 39
+against 22 for 0.2; 0 of 26 against 17 for the default team told its time limit), while the tasks outside
+prediction and charts moved +0.018 and +0.005. 0.2 cost 0.20 against 0.22 US dollars a trial at a median 5.3
+against 5.0 minutes; the default team told its time limit 0.199 against 0.193 dollars and 5.7 against 5.5 minutes.
 
 ## Considered and set aside for now
 
