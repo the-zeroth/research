@@ -3,8 +3,8 @@
 [中文](frontend-design.zh.md) · [All working-group notes](README.md) · [Method](method.md)
 
 The question: can a team of agents on a fixed model (GPT-6.2 Sol) make web pages that are both creative and finished,
-at the level of sites that win Awwwards Site of the Day or of the Year? This note records what we tried from 23 to
-27 November 2026, in order, with the negative results.
+at the level of sites that win Awwwards Site of the Day or of the Year? This note records what we tried from 23 November
+to 2 December 2026, in order, with the negative results.
 
 Two teams in The One build pages. `frontend_design_studio` (a director, an implementer and a reviewer) is the
 specialised group. The default lead (one solution lead with helpers it can start) takes most site work when the main
@@ -167,6 +167,50 @@ Across 420 readings (rounds 16 to 22):
 - The studio's catalog publication waits on its list: versions 2.3 and 2.4 fell from 0.667 to 0.583 on the list's
   mean, each because one task passed one of its two trials where the 2.1 record had a single passing trial, and the
   gate's mean rule is strict.
+
+## Phase 4 (27 Nov to 2 Dec): taste from outside, the last creativity test, and the page check shipped
+
+Taste from outside, on the fresh briefs: twelve builds an arm against twelve of the shipped process in the same
+round, each round read by two independent sets of judges.
+
+- The lead studied six recent award winners (two in the subject's category) before the concept step and handed its
+  notes on: -0.39 (standard error 0.49). Ideas that would fit any brand of the category doubled (40% of readings
+  against 21%).
+- Ideation stayed blind to outside sites, and each juror first looked at screenshots of four award winners from other
+  categories, then judged ours beside them: -0.24 (0.45).
+
+The last in-process test, registered with its stopping rule before it ran: one agent given only the brief named the
+two interactive ideas a competent team would build first, and the concept agents were told to leave them. -0.67
+(0.51), creativity -0.43. The replacements were weaker and more generic: the transplant test failed 33% of readings
+against 17%. By the registered rule the in-process creativity line is closed for this model: its first ideas are its
+best ones. What is left lies outside the process: the person's own pick among the prototypes, better material, and
+the next model.
+
+The page check came back with two changes found on the list. It prints each page's smallest text size, with a hint to
+check against the brief's own floor, and it ends by saying that it sees how the pages look and load, not what the
+brief asks them to do. Over the check's runs, 81 of 96 readable trials passed, against 7 of 12 for the shipped version
+run the same day; the defects it removes (cut labels, small text) are the ones the shipped version still showed. On
+the fresh briefs it cost nothing measurable (-0.24, standard error 0.49; creativity +0.02).
+
+Its gate: readable 10 of 12 (mean 0.833 against 0.667, no task fell); the held-out task, run once, missed. Four more
+trials each, side by side: 4 of 4 on the baseline's own build, on the candidate and on the shipped version, so the
+miss was chance. The gate held a final check's held-out sums to a strict ratio, so against the baseline's single
+passing trial any miss failed. On 2 December the founder moved the held-out sums to the readable tasks' chance test
+and pooled the baseline's later trials into its record: 4 of 5 against 5 of 5 is within chance (p 0.50). Studio 2.6
+was published to the official catalog the same day ([lessons](lessons.md), F3 and G11).
+
+One list task failed on every version. Its ask sits in a row of the plan document's table: a page should explain
+itself to a visitor who is not signed in. The teams that opened that page signed out met it (8 of the 9 trials that
+passed had done so); contracts telling the team to test every ask in every state the brief names did not make them
+look ([lessons](lessons.md), C10). An earlier comparison had blamed the page check for this miss; a control run at the
+same time showed the shipped version missing it too (0 of 6).
+
+Running on 2 December: a ledger arm. The director first writes down every ask of the brief and of each material it
+names, with its quote, its source and the state it applies in; the implementer and the reviewer check each line in
+the running app. It runs beside the page check and the shipped version, all three rebuilt on the version that keeps
+viewed images in place ([lessons](lessons.md), E7), plus six more trials of that task for the ledger and the page
+check. The rule was written before the run: the ledger replaces the page check as the candidate only if it passes at
+least as many trials, misses fewer asks, and no task falls.
 
 ## What we take from it
 
