@@ -133,8 +133,16 @@ gets three attempts in each arm; the numbers below move until they end.
   as a named way to close a request, adding no words.
   On the 80 tuning conversations, two attempts each against 0.1's four, 0.2 scored a mean 0.844 against 0.820 (18
   higher, 9 lower, sign test p 0.06), short of the 0.03 its rule asked, and handed off where the gold has no hand-off
-  in 9% of conversations against 16%; 0.3 fell in retail (0.79 against 0.91), so the lines it removed carried retail
-  (C14). Neither was kept; 0.1 stays the base.
+  in 9% of conversations against 16%; 0.3 fell in retail (0.79 against 0.91), but its retail losses trace to the
+  simulated customer ending the conversation with its yes, not to the removed lines (C14, G23). Neither was kept;
+  0.1 stays the base. Reading all 61 lost attempts of 0.1 and 0.2 on the same tasks: an exit the agent offered and
+  the customer took while the request was doable (a transfer, a specialist, come back later) 22; the deciding
+  document out of view 12 (F7); a wrong choice with the facts in view 9; simulator stops 6; the agent ending the call
+  while the customer held on after a transfer 6, all one task; gold against the knowledge base 5. The exit offers
+  have no fix in the group's words: any words would name the hand-off step that the tasks whose gold is a transfer
+  need. Version 0.4 keeps maximum effort and adds two lines, each read only on its signal: a transfer does not end
+  the conversation, so a customer who writes after one is answered; and what tools given to the customer return is
+  shown to the customer, not to the agent.
 - **Deployment and operations, ITBench-AA (24 incidents):** a mean 0.394 against 0.389, 7 full marks each. Version
   1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
   configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong
