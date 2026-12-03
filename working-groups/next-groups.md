@@ -113,7 +113,9 @@ gets three attempts in each arm; the numbers below move until they end.
   prediction runs against 22) and the chart rule moved nothing visible (C13). Telling every team its time limit gave
   the default team the same prediction gain (0.563 against 0.492, B6), so the group's held-out check waits until both
   arms carry that host change (G20). Version 0.3 adds checks and facts about answer shapes (C15): beside 0.2 at the
-  same time, 0.631 against 0.575 (11 tasks higher, 5 lower), kept as the base.
+  same time, 0.631 against 0.575 (11 tasks higher, 5 lower), kept as the base. On DA-Code's 40 held-out tasks, three
+  attempts each beside the default team, both told their time limit: mean 0.517 against 0.469, full marks 52
+  against 47, at 1.11 times the time and 1.06 times the cost, so it passed its final check.
 - **Office documents, SpreadsheetBench Verified (80 tasks):** 72 against 72 (one task won each way), at a median 9.0
   against 5.6 minutes and 1.6 times the cost; 42 of its 80 runs reached the 9-minute stop, most with the answer
   already written (F9). Version 0.2 keeps the
@@ -145,7 +147,8 @@ gets three attempts in each arm; the numbers below move until they end.
   have no fix in the group's words: any words would name the hand-off step that the tasks whose gold is a transfer
   need. Version 0.4 keeps maximum effort and adds two lines, each read only on its signal: a transfer does not end
   the conversation, so a customer who writes after one is answered; and what tools given to the customer return is
-  shown to the customer, not to the agent.
+  shown to the customer, not to the agent. It scored 0.794 against 0.1's 0.820 and fixed neither target (C16), so 0.1
+  stays the base; the second version of the knowledge-base visibility change was not kept either (F11).
 - **Deployment and operations, ITBench-AA (24 incidents):** a mean 0.394 against 0.389, 7 full marks each. Version
   1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
   configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong

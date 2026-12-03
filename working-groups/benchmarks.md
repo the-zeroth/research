@@ -97,6 +97,9 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | BrowseComp-Plus (100 x 2) | `deep_research` 3.1 against 3.0 (three attempts a question) | mean 0.685, 137 correct of 199 | mean 0.677, 203 of 300 | 7 higher, 7 lower | Not kept: level, at 1.37 times the cost |
 | DA-Code (80 x 3) | `data_analysis` 0.3 against 0.2 | mean 0.631, 130 full of 240 | mean 0.575, 110 full of 240 | 11 higher, 5 lower (p 0.105) | Passes its rule and is the group's base; its held-out part runs beside the default team, both with the host change |
 | SpreadsheetBench Verified (80 x 2) | `office_documents` 0.3 against the default team | mean 0.913, 146 full of 160; median 5.33 minutes, $0.20 a trial | mean 0.888, 142 full of 160; median 6.12 minutes, $0.22 | 4 higher, 0 lower | On par as its rule asked (marks not lower, time and cost within bounds), and ahead on time and cost; the office base |
+| τ³-bench banking (21 x 4) and retail (24 x 2) | MCP results whole up to 20 KiB, the default team, against without | banking mean 0.583; retail mean 0.729 | banking mean 0.536; retail mean 0.938 | banking 7 higher, 4 lower (p 0.27); retail 0 higher, 10 lower (p 0.001) | Not kept: banking short of +0.05, retail below its guard |
+| τ³-bench (80 x 2) | `customer_service` 0.4 against 0.1 | mean 0.794, 127 passed of 160 | mean 0.820, 255 of 312 | 15 higher, 15 lower | Not kept |
+| DA-Code held-out (40 x 3) | `data_analysis` 0.3 against the default team, both told their time limit | mean 0.517, 52 full of 120 | mean 0.469, 47 full of 120 | held out: sums only | Passes: the first new group ahead of the default team on a public benchmark's held-out part |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median
@@ -109,7 +112,7 @@ against 5.0 minutes; the default team told its time limit 0.199 against 0.193 do
 
 With repeats, the first passes' gaps to the default team narrowed. On BrowseComp-Plus the default team scored a mean
 0.693 against 3.0's 0.677 over two to three attempts a question (8 higher, 5 lower, p 0.29), not the 73 against 67
-of one attempt; on τ³-bench 0.833 against 0.1's 0.820 (18 higher, 13 lower). Customer service 0.2 handed off where
+of one attempt; on τ³-bench, with four attempts a task each, 0.8125 against 0.1's 0.820 (14 higher, 13 lower). Customer service 0.2 handed off where
 the gold has no hand-off in 9% of its conversations, against 16% for 0.1 and 11% for the default team, and took a
 median 9.2 minutes against 6.3.
 
