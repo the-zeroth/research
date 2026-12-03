@@ -239,6 +239,12 @@ at -0.01. The three rounds average +0.66, below the +1.0 the lever needed, so it
 [lessons](lessons.md)): depth buys finish the judges can see, not ideas. A network outage in that round's first
 try cost every trial its first quarter hour; only the deep arm runs near the time limit, so both arms were voided
 and rebuilt together (G24).
+On 3 December the small-type task was regated by the start's own type scale: no sentence or control under 13 px,
+while times, counts and short labels may keep the 12 px step (G22). The page check then learned to name each sentence
+and control left under 13 px, and to say that a request about the whole app needs every page of the navigation. Four
+trials beside four of the shipped studio: none passed on either side, though the check's side left 303 such lines on
+average against 516 (C17). Every team fixed screen by screen and called the rest unrelated; none touched the shared
+step. Next is the scope rule's own words.
 
 ## What we take from it
 
