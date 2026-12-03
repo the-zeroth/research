@@ -95,6 +95,8 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | τ³-bench (80 x 2) | `customer_service` 0.2 against 0.1 (four attempts a task) | mean 0.844, 135 passed of 160 | mean 0.820, 255 of 312 | 18 higher, 9 lower (p 0.06) | Not kept: its rule needed 0.03 more |
 | τ³-bench (80 x 2) | `customer_service` 0.3 against 0.1 | mean 0.813, 130 of 160 | the same | 13 higher, 13 lower | Not kept: retail 0.79 against 0.91, below its guard |
 | BrowseComp-Plus (100 x 2) | `deep_research` 3.1 against 3.0 (three attempts a question) | mean 0.685, 137 correct of 199 | mean 0.677, 203 of 300 | 7 higher, 7 lower | Not kept: level, at 1.37 times the cost |
+| DA-Code (80 x 3) | `data_analysis` 0.3 against 0.2 | mean 0.631, 130 full of 240 | mean 0.575, 110 full of 240 | 11 higher, 5 lower (p 0.105) | Passes its rule and is the group's base; the held-out part waits on the host change |
+| SpreadsheetBench Verified (80 x 2) | `office_documents` 0.3 against the default team | mean 0.913, 146 full of 160; median 5.33 minutes, $0.20 a trial | mean 0.888, 142 full of 160; median 6.12 minutes, $0.22 | 4 higher, 0 lower | On par as its rule asked (marks not lower, time and cost within bounds), and ahead on time and cost; the office base |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median

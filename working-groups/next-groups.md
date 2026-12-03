@@ -112,7 +112,8 @@ gets three attempts in each arm; the numbers below move until they end.
   tasks higher, 7 lower, sign test p 0.067); the prediction rule did the work (no predictions file in 0 of 39
   prediction runs against 22) and the chart rule moved nothing visible (C13). Telling every team its time limit gave
   the default team the same prediction gain (0.563 against 0.492, B6), so the group's held-out check waits until both
-  arms carry that host change (G20).
+  arms carry that host change (G20). Version 0.3 adds checks and facts about answer shapes (C15): beside 0.2 at the
+  same time, 0.631 against 0.575 (11 tasks higher, 5 lower), kept as the base.
 - **Office documents, SpreadsheetBench Verified (80 tasks):** 72 against 72 (one task won each way), at a median 9.0
   against 5.6 minutes and 1.6 times the cost; 42 of its 80 runs reached the 9-minute stop, most with the answer
   already written (F9). Version 0.2 keeps the
@@ -121,7 +122,9 @@ gets three attempts in each arm; the numbers below move until they end.
   On the 80 tuning tasks, three attempts each beside 0.1, 0.2 kept full marks level and cost 23% less but ran as
   long (a median 9.07 against 9.12 minutes): the formula gate fires on most workbooks, and the skill itself had the
   specialist install the office suite and wait for it (F9), so it was not kept. Version 0.3 does not install the suite
-  to check its own work and is measured beside the default team.
+  to check its own work. Beside the default team, 160 trials each: full marks 146 against 142 (4 tasks higher, none
+  lower) at a median 5.3 against 6.1 minutes and 0.92 times the cost (F9), so 0.3 is the office base. A score gain
+  needs a harder office yardstick: this bank sits near 0.90 for every arm.
 - **Customer service, τ³-bench (80 conversations):** 68 against 68 (five won each way): airline and telecom solved in
   both arms, banking 11 against 13 of 21, retail 22 against 20 of 24. In the first 50 conversations every loss is a write
   to the business's database that is missing, wrong or extra; none is a wrong message. The group's agent thought less
