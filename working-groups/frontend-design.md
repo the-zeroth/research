@@ -234,7 +234,11 @@ On 2 and 3 December, depth instead of words: the same studio with every role at 
 built twelve original sites from the fresh briefs. Judged blind against the studio at its usual depth it came out
 +0.46 and +1.09 against two sets of anchor builds (mean +0.78, SE 0.51 each): more polish than invention, less
 templated and more often remembered, at about twice the cost and time a build. By the rule set beforehand that is
-the band for more samples; one extension with both arms built together decides it (C16 in [lessons](lessons.md)).
+the band for more samples, so one more round built both arms in the same hours: +0.42, with creativity
+at -0.01. The three rounds average +0.66, below the +1.0 the lever needed, so it is closed (D7 in
+[lessons](lessons.md)): depth buys finish the judges can see, not ideas. A network outage in that round's first
+try cost every trial its first quarter hour; only the deep arm runs near the time limit, so both arms were voided
+and rebuilt together (G24).
 
 ## What we take from it
 
@@ -244,4 +248,5 @@ the band for more samples; one extension with both arms built together decides i
    pick from outside the team moved the work more than rounds of notes.
 3. A single change worth less than about a point cannot be told apart from noise at ten builds an arm. Compare with
    fresh control builds in the same round, and screen levers by whether they could move a point at all.
-4. The model's own taste is the bound we hit; what is left to try brings in what it lacks.
+4. The model's own taste is the bound we hit, and more reasoning per role does not move it (D7); what is left to
+   try brings in what it lacks.
