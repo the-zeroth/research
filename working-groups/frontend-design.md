@@ -230,6 +230,11 @@ three, one of them only after the board check was corrected (G21 in [lessons](le
 small-type task in both runs: they left sentences and buttons at the bottom step of the type scale on most pages,
 where the accepted result raised the whole scale a step (G22 on that gate's number). The record now covers all
 ten readable tasks at a mean of 0.900, and that task is where the list has room again.
+On 2 and 3 December, depth instead of words: the same studio with every role at the deepest reasoning setting
+built twelve original sites from the fresh briefs. Judged blind against the studio at its usual depth it came out
++0.46 and +1.09 against two sets of anchor builds (mean +0.78, SE 0.51 each): more polish than invention, less
+templated and more often remembered, at about twice the cost and time a build. By the rule set beforehand that is
+the band for more samples; one extension with both arms built together decides it (C16 in [lessons](lessons.md)).
 
 ## What we take from it
 
