@@ -48,7 +48,13 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   top five, in order, for 20 of 20 tuning questions and for 10 of 10 queries with excluded words, `or` and `and`.
   Building it showed two faults of our own frozen web, both fixed before any run: it dropped such words before
   ranking, and a time filter emptied every result on an undated corpus. Our teams can open whole documents, while the
-  official default is search only; our numbers state that difference.
+  official default is search only; our numbers state that difference. Our check is exact match after
+  normalisation, where the official score uses a model judge. Read on 4 December over about 300 tuning trials an
+  arm: about half of each arm's wrong answers hold the gold answer's words in a longer answer, among other
+  candidates or in part (deep research 3.0: 43 of 97; the default team: 41 of 87). Exact match counts some right
+  answers as wrong in both arms alike, so our BrowseComp-Plus scores read low; the misses that are a different
+  answer outright (50 and 43) are mostly answers found without ever opening the document that holds the gold
+  answer (35 and 34).
 - **ITBench-AA.** No adapter existed, so we wrote one. The official grader matches an agent's entity names to the
   ground truth with a model; ours applies fixed rules taken from its grading prompt, with the same groups and the same
   counting of false positives, so our scores compare with the board only approximately. We checked that each root
