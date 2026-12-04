@@ -185,8 +185,9 @@ way then takes the held-out part, read as sums.
 - Repeats on every bank, then each new version beside its control (rules above), then the held-out parts, read as
   sums, for the versions that pass.
 - Host fixes outside the groups, measured on the default team: the time left shown to the agent (B5) passed on DA-Code
-  (B6) and runs on SpreadsheetBench as a guard; MCP results shown whole (F7) came out level on banking in its first version (F10). Merging
-  either is the founder's call.
+  (B6) and held its SpreadsheetBench guard, and has been part of the host since 3 December. MCP results shown whole
+  (F7) came out level on banking in its first version (F10) and fell in retail in its second, a fall traced to the
+  simulated customer (F11); the founder closed that line without a third run.
 - τ³-bench's simulated customer is the public board's model (GPT-5.2 at low effort) and the judge of its
   natural-language assertions GPT-4.1, on one fixed account for all our runs.
 - For the founder: the judge model for BrowseComp-Plus's official score and WideSearch's free-text columns.
