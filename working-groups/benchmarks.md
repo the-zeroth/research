@@ -99,7 +99,7 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | SpreadsheetBench Verified (80 x 2) | `office_documents` 0.3 against the default team | mean 0.913, 146 full of 160; median 5.33 minutes, $0.20 a trial | mean 0.888, 142 full of 160; median 6.12 minutes, $0.22 | 4 higher, 0 lower | On par as its rule asked (marks not lower, time and cost within bounds), and ahead on time and cost; the office base |
 | τ³-bench banking (21 x 4) and retail (24 x 2) | MCP results whole up to 20 KiB, the default team, against without | banking mean 0.583; retail mean 0.729 | banking mean 0.536; retail mean 0.938 | banking 7 higher, 4 lower (p 0.27); retail 0 higher, 10 lower (p 0.001) | Not kept: banking short of +0.05, retail below its guard |
 | τ³-bench (80 x 2) | `customer_service` 0.4 against 0.1 | mean 0.794, 127 passed of 160 | mean 0.820, 255 of 312 | 15 higher, 15 lower | Not kept |
-| DA-Code held-out (40 x 3) | `data_analysis` 0.3 against the default team, both told their time limit | mean 0.517, 52 full of 120 | mean 0.469, 47 full of 120 | held out: sums only | Passes: the first new group ahead of the default team on a public benchmark's held-out part |
+| DA-Code held-out (40 x 3) | `data_analysis` 0.3 against the default team, both told their time limit | mean 0.517, 52 full of 120 | mean 0.469, 47 full of 120 | held out: sums only | Passes: the first new group ahead of the default team on a public benchmark's held-out part; ships with the app since 3 December |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median

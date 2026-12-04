@@ -115,7 +115,9 @@ gets three attempts in each arm; the numbers below move until they end.
   arms carry that host change (G20). Version 0.3 adds checks and facts about answer shapes (C15): beside 0.2 at the
   same time, 0.631 against 0.575 (11 tasks higher, 5 lower), kept as the base. On DA-Code's 40 held-out tasks, three
   attempts each beside the default team, both told their time limit: mean 0.517 against 0.469, full marks 52
-  against 47, at 1.11 times the time and 1.06 times the cost, so it passed its final check.
+  against 47, at 1.11 times the time and 1.06 times the cost, so it passed its final check. Since 3 December it
+  ships with the app as a factory group; it is not in the official catalog, whose publish gate has no list for a
+  public benchmark yet.
 - **Office documents, SpreadsheetBench Verified (80 tasks):** 72 against 72 (one task won each way), at a median 9.0
   against 5.6 minutes and 1.6 times the cost; 42 of its 80 runs reached the 9-minute stop, most with the answer
   already written (F9). Version 0.2 keeps the
