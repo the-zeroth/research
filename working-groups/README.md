@@ -16,7 +16,7 @@ The One 各工作组的研究记录。每个工作组是为一类真实工作搭
 | How we study working groups · 工作组的研究方法 | [method.md](method.md) | [method.zh.md](method.zh.md) |
 | Front-end design group · 前端设计组 | [frontend-design.md](frontend-design.md) | [frontend-design.zh.md](frontend-design.zh.md) |
 | Deployment and operations group · 部署运维组 | [deployment-ops.md](deployment-ops.md) | [deployment-ops.zh.md](deployment-ops.zh.md) |
-| Software development group · 软件开发组 | [software-development.md](software-development.md) | [software-development.zh.md](software-development.zh.md) |
+| General group (software development) · 通用组（原软件开发组） | [software-development.md](software-development.md) | [software-development.zh.md](software-development.zh.md) |
 
 Since 30 November 2026 every group is built for all users and measured mainly by its domain's public benchmark
 ([principles](principles.md)); the [ledger](lessons.md) gathers what every structure and method we measured since

@@ -5,7 +5,8 @@
 `polished_software_dev` is The One's default team for building software: a solution lead at maximum reasoning effort
 that can start helpers. It is the configuration measured on Terminal-Bench 4.1 in
 [Teams on a Fixed Model](../papers/2026-11-teams-on-a-fixed-model). This note records why it got a task list of its
-own on 27 November 2026, how the list was built, and its first baseline.
+own on 27 November 2026, how the list was built, and its first baseline. Since 3 December 2026 it is The One's
+general group: work that names no team goes to it ([what ships](principles.md#what-ships)).
 
 ## Why a list of its own
 
