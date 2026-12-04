@@ -54,7 +54,10 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   candidates or in part (deep research 3.0: 43 of 97; the default team: 41 of 87). Exact match counts some right
   answers as wrong in both arms alike, so our BrowseComp-Plus scores read low; the misses that are a different
   answer outright (50 and 43) are mostly answers found without ever opening the document that holds the gold
-  answer (35 and 34).
+  answer (35 and 34). The benchmark's own judge (Qwen3-32B with thinking off, the board's), run over the same trials:
+  deep research 3.0 0.845, 3.1 0.849, the default team 0.848, against 0.680, 0.688 and 0.699 by exact match; it took
+  every answer exact match took. Per question over three attempts, 3.0 and the default team read 0.844 and 0.843 (9
+  higher, 7 lower), and the first pass's 67 against 73 reads 84 against 87 (G26).
 - **ITBench-AA.** No adapter existed, so we wrote one. The official grader matches an agent's entity names to the
   ground truth with a model; ours applies fixed rules taken from its grading prompt, with the same groups and the same
   counting of false positives, so our scores compare with the board only approximately. We checked that each root
@@ -77,9 +80,9 @@ about 0.02 US dollars a conversation).
 | DA-Code (80) | `data_analysis` 0.1 | 42.6 points, 37 full | 38.5 points, 34 full | 4.6 / 4.0 | 0.23 / 0.22 |
 | SpreadsheetBench Verified (80) | `office_documents` 0.1 | 72 | 72 | 9.0 / 5.6 | 0.38 / 0.23 |
 | τ³-bench (80) | `customer_service` 0.1 | 68 | 68 | 4.2 / 5.3 | 0.52 / 0.59 |
-| BrowseComp-Plus (100) | `deep_research` 3.0 | 67 | 73 | 3.2 / 4.5 | 0.54 / 0.59 |
+| BrowseComp-Plus (100) | `deep_research` 3.0 | 67 (judged 84) | 73 (judged 87) | 3.2 / 4.5 | 0.54 / 0.59 |
 
-No group is ahead beyond chance yet, and deep research is behind: 67 against 73, seven questions lost and one won
+No group is ahead beyond chance yet, and by exact match deep research is behind: 67 against 73, seven questions lost and one won
 (exact p 0.07). Paired by task elsewhere: τ³-bench five tasks each way, SpreadsheetBench one each way, DA-Code six
 against four. Both arms solve every airline and telecom tuning task of τ³-bench, so its banking and
 retail tasks carry the comparison. SpreadsheetBench's tuning part is at 90% in both arms, so the office group is
@@ -100,7 +103,7 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | SpreadsheetBench Verified (80 x 3) | `office_documents` 0.2 against 0.1 | 199 full of 222 graded; median 9.07 minutes, $0.27 a task | 195 full of 218; median 9.12 minutes, $0.35 | 6 higher, 3 lower | Not kept: its rule needed 20% less time |
 | τ³-bench (80 x 2) | `customer_service` 0.2 against 0.1 (four attempts a task) | mean 0.844, 135 passed of 160 | mean 0.820, 255 of 312 | 18 higher, 9 lower (p 0.06) | Not kept: its rule needed 0.03 more |
 | τ³-bench (80 x 2) | `customer_service` 0.3 against 0.1 | mean 0.813, 130 of 160 | the same | 13 higher, 13 lower | Not kept: retail 0.79 against 0.91, below its guard |
-| BrowseComp-Plus (100 x 2) | `deep_research` 3.1 against 3.0 (three attempts a question) | mean 0.685, 137 correct of 199 | mean 0.677, 203 of 300 | 7 higher, 7 lower | Not kept: level, at 1.37 times the cost |
+| BrowseComp-Plus (100 x 2) | `deep_research` 3.1 against 3.0 (three attempts a question) | mean 0.685, 137 correct of 199 | mean 0.677, 203 of 300 | 7 higher, 7 lower | Not kept: level (by the benchmark's own judge 0.845 against 0.844), at 1.37 times the cost |
 | DA-Code (80 x 3) | `data_analysis` 0.3 against 0.2 | mean 0.631, 130 full of 240 | mean 0.575, 110 full of 240 | 11 higher, 5 lower (p 0.105) | Passes its rule and is the group's base; its held-out part runs beside the default team, both with the host change |
 | SpreadsheetBench Verified (80 x 2) | `office_documents` 0.3 against the default team | mean 0.913, 146 full of 160; median 5.33 minutes, $0.20 a trial | mean 0.888, 142 full of 160; median 6.12 minutes, $0.22 | 4 higher, 0 lower | On par as its rule asked (marks not lower, time and cost within bounds), and ahead on time and cost; the office base |
 | τ³-bench banking (21 x 4) and retail (24 x 2) | MCP results whole up to 20 KiB, the default team, against without | banking mean 0.583; retail mean 0.729 | banking mean 0.536; retail mean 0.938 | banking 7 higher, 4 lower (p 0.27); retail 0 higher, 10 lower (p 0.001) | Not kept: banking short of +0.05, retail below its guard |
@@ -118,7 +121,7 @@ against 5.0 minutes; the default team told its time limit 0.199 against 0.193 do
 
 With repeats, the first passes' gaps to the default team narrowed. On BrowseComp-Plus the default team scored a mean
 0.693 against 3.0's 0.677 over two to three attempts a question (8 higher, 5 lower, p 0.29), not the 73 against 67
-of one attempt; on τ³-bench, with four attempts a task each, 0.8125 against 0.1's 0.820 (14 higher, 13 lower). Customer service 0.2 handed off where
+of one attempt (by the benchmark's own judge, read from 4 December, 0.843 against 0.844: level, 7 higher and 9 lower); on τ³-bench, with four attempts a task each, 0.8125 against 0.1's 0.820 (14 higher, 13 lower). Customer service 0.2 handed off where
 the gold has no hand-off in 9% of its conversations, against 16% for 0.1 and 11% for the default team, and took a
 median 9.2 minutes against 6.3.
 

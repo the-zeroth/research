@@ -165,7 +165,9 @@ gets three attempts in each arm; the numbers below move until they end.
   orchestrator to the coding slot and changes nothing else.
   Against 3.0's three attempts a question, 3.1 scored a mean 0.685 against 0.677 (7 questions each way) at 1.37
   times the cost and was not kept; with repeats the default team's lead shrank to 0.693 against 0.677, so most of
-  the first pass's gap was draws (D6).
+  the first pass's gap was draws (D6). By the benchmark's own model judge, read from 4 December, the two are level: the
+  first pass reads 84 against 87, the three attempts a question 0.844 against 0.843, and 3.1 0.845; exact match had
+  counted 50 of 3.0's right answers as wrong (G26).
 
 Each new version's rule was written down before it ran: the gain it must show (in score, or in time and cost at
 equal score), a test that the gain is beyond chance, and guards on what it should not touch. A version kept that
