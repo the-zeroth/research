@@ -37,6 +37,15 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   it; LibreOffice 7.4 lacks XLOOKUP, FILTER, UNIQUE, SORT and LET, which 25.2 has. Three tuning tasks were replaced:
   two that the untouched input passes, and one that no honest answer passes. Every remaining tuning task has an
   honest way to pass.
+- **GDPval, office subset (from 4 December).** SpreadsheetBench sits near 0.90 for every arm, so the office group
+  also takes GDPval's gold set where the expert's deliverable is only workbooks, documents or slides: 108 of its 220
+  tasks, split by a seed and by sector into 72 tuning and 36 held out. A model judge (GPT-6 Luna at low effort) scores
+  each task's published rubric against the delivered files read as text, and the attached files; against Claude
+  Sonnet 5.5 as a reference its verdicts agree with a kappa of about 0.8, as much as with its own repeat, at about
+  $0.004 a task. The experts' own files score 0.735 on average: the rubrics ask for more than an expert's file
+  holds, read wording literally, or check what sits in pictures. So this bank compares arms; its scores are not
+  GDPval's published scale. The dataset declares no licence, so it serves internal evaluation only, and its content
+  stays out of this repository.
 - **τ³-bench.** The adapter fetches the benchmark's newest code, now a later major version, so we pinned the v1.0.1
   release the board uses and added that release's banking grading fix. As shipped, the adapter put the simulated
   customer's API key into the agent's container, and the conversation it graded sat where the agent could rewrite it.
