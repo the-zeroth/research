@@ -244,7 +244,8 @@ while times, counts and short labels may keep the 12 px step (G22). The page che
 and control left under 13 px, and to say that a request about the whole app needs every page of the navigation. Four
 trials beside four of the shipped studio: none passed on either side, though the check's side left 303 such lines on
 average against 516 (C17). Every team fixed screen by screen and called the rest unrelated; none touched the shared
-step. Next is the scope rule's own words.
+step. With the scope rule's own words (C18) every team changed the shared step and the remainder fell to 120, but
+none passed yet: the step's copies written by hand in files nobody opened were left.
 
 ## What we take from it
 
