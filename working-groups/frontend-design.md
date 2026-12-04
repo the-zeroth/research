@@ -247,6 +247,10 @@ average against 516 (C17). Every team fixed screen by screen and called the rest
 step. With the scope rule's own words (C18) every team changed the shared step and the remainder fell to 120, but
 none passed yet: the step's copies written by hand in files nobody opened were left. Naming those copies as part
 of the step, with the check's display fixed, gave the task its first passes (2 of 4; 3 of 8 with the arm beside it).
+The version carrying all of it then ran the whole list against the shipped studio's record: the small-type task
+rose to 1 of 2, four other tasks each lost a trial, and the mean of ten fell from 0.90 to 0.75, more than chance
+allows at the gate's bar (p 0.19). It was not shipped, and tuning on that one task stopped (C18). One trial's check
+had crashed on a preview server the team left running and was scored again from its saved board (G27).
 
 ## What we take from it
 
