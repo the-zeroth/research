@@ -12,6 +12,8 @@ Ziyang Zhang (张子阳), The Zeroth · Preprint, November 2026
 - [LaTeX source](source) (`en/` and `zh/`; build with `tectonic -X compile main.tex`)
 - Code: [the-one-harbor](https://github.com/the-zeroth/the-one-harbor), the Harbor adapter used for the
   Terminal-Bench runs
+- [Correction (December 2026)](#correction-december-2026): the 30 held-out tasks were unread only from the
+  30 October split on; four had been run and two opened before it
 
 ## Abstract
 
@@ -42,6 +44,29 @@ The One 上做的对照实验。The One 是一款在个人电脑上运行语言�
 装得下的任务上，一个能力强的负责者不输于我们搭建的任何团队结构，而同一模型给出的第二意见只会确认共同的误读，抓不住
 它。第三，模型在决策点上的选择只有在事实摆到它面前时才会改变，建议从未改变它。多数在设计任务上胜出的手段到了留出
 任务上就失效了；本文介绍了发现这些问题的留出纪律，并完整报告了负面结果。
+
+## Correction (December 2026)
+
+The paper says the 30 held-out Terminal-Bench 4.0 tasks were never opened or read (the abstract, the
+introduction, the V8 split in the Evaluation Method section, and Data and Code Availability). That holds from
+the split on 30 October; it does not hold for the weeks before it. From 1 October, V1 had also brought
+Terminal-Bench 4.0 tasks into its own suite. Before the split it had run 4 of these 30 (2 as development or
+screen tasks, 2 as its own held-out tasks, read only as results) and had opened 2 more that its harness could
+not run, then set them aside. Five of the six can still be named from the V1 notes. Leaving those five out, the
+held-out part of the Terminal-Bench 4.1 run passes 45 of 75 attempts (60%) and the five themselves pass 8 of 15
+(53%), against 53 of 90 (59%) for all 30; a rerun on 2 December gives 44 of 75 and 9 of 15. The five scored
+about the same as the rest, and no conclusion of the paper changes. The PDFs and the Zenodo record
+(version 1.0) keep the original wording.
+
+## 更正（2026 年 12 月）
+
+论文在摘要、引言、「评估方法」一节的「V8 的划分」以及「数据与代码可用性」里说，Terminal-Bench 4.0 的 30 道留出题
+从未打开、从未读过。这只在 10 月 30 日划分之后成立，划分之前的几周并不成立。V1 从 10 月 1 日起也把
+Terminal-Bench 4.0 的题目引入了自己的任务集。划分之前，它跑过这 30 道中的 4 道（2 道作为开发或筛选题，2 道作为
+V1 自己的留出题，只读结果），另外打开过 2 道，因为它的框架跑不了而搁置。这 6 道中有 5 道仍能从 V1 的记录里认出。
+去掉这 5 道，Terminal-Bench 4.1 那次运行的留出部分在 75 次尝试中通过 45 次（60%），这 5 道本身在 15 次中通过
+8 次（53%），30 道合计是 90 次中通过 53 次（59%）；12 月 2 日的重跑分别是 44/75 和 9/15。这 5 道的得分和其余
+各题相当，论文的结论都不变。PDF 和 Zenodo 记录（1.0 版）保留原来的措辞。
 
 ## Cite
 
