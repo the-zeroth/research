@@ -245,7 +245,8 @@ and control left under 13 px, and to say that a request about the whole app need
 trials beside four of the shipped studio: none passed on either side, though the check's side left 303 such lines on
 average against 516 (C17). Every team fixed screen by screen and called the rest unrelated; none touched the shared
 step. With the scope rule's own words (C18) every team changed the shared step and the remainder fell to 120, but
-none passed yet: the step's copies written by hand in files nobody opened were left.
+none passed yet: the step's copies written by hand in files nobody opened were left. Naming those copies as part
+of the step, with the check's display fixed, gave the task its first passes (2 of 4; 3 of 8 with the arm beside it).
 
 ## What we take from it
 
