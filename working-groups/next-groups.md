@@ -88,8 +88,8 @@ Each starts at version 0.1 and stays out of the product until its first measurem
   the customer wants, identify the customer, and before any change read the records the policy conditions on, check
   each condition, state the exact change and take an explicit yes, make one change and read it back. These steps fire
   on a state, a write about to happen, not on every turn (B1, C3).
-- **Overlap:** the store operations group already answers a store's mail and refunds from its handbook. If this
-  skill holds on τ³-bench, that group can take it.
+- **Overlap:** the general group already answers a store's mail and refunds from its handbook (it took the shop
+  groups' work on 4 December, A14). If this skill holds on τ³-bench, that group can take it.
 - **First lever to screen:** the agent at maximum effort instead of the planning slot's (D2).
 
 ## First passes and first changes (2 December)

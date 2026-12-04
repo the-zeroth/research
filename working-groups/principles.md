@@ -69,8 +69,9 @@ BrowseComp-Plus's tuning part the research group scored 67 against the general g
 group beat it on DA-Code's held-out part. An archived group comes back only when a version of it beats the general
 group on its domain's benchmark. For the groups product features were built on, the founder decided the same day:
 the self-improvement lab stays as part of the base every Space has; the image studio's know-how moves into the
-image-generation Plugin and the studio leaves for the archive; the three shop groups stay until a comparison shows
-whether the general group with the shop skills does their work as well.
+image-generation Plugin and the studio leaves for the archive; the three shop groups stayed until a comparison showed,
+on 4 December, that the general group with the company skill does their work as well, at 1.07 times the cost per
+task (A14), and then left for the archive.
 
 ## When the benchmark and real use disagree
 
