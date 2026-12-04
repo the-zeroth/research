@@ -178,8 +178,10 @@ way then takes the held-out part, read as sums.
 ## Public yardsticks for the groups we already have
 
 - **Deep research:** BrowseComp-Plus, 100 tuning questions and 50 held out, with its corpus served as a frozen web
-  inside each task, whose search reproduces the official BM25 ranking; our own exact-match check is deterministic,
-  the official judge needs a model. WideSearch next, for breadth and Chinese.
+  inside each task, whose search reproduces the official BM25 ranking; read since 4 December by the benchmark's own
+  judge (Qwen3-32B with thinking off), our exact-match check kept beside it. Deep research 3.0, 3.1 and 3.2 and the
+  default team all read 0.85 to 0.88 there, so the group stays in the archive until a version beats the default team.
+  WideSearch next, for breadth and Chinese.
 - **Deployment and operations:** the 40 public incident snapshots of ITBench-AA (24 tuning, 16 held out), beside our
   own list of real jobs, which stays as the gap set.
 - **Software development:** Terminal-Bench 4.1 stays; SWE-rebench's refreshed tasks as a cheaper check.
@@ -194,5 +196,5 @@ way then takes the held-out part, read as sums.
   simulated customer (F11); the founder closed that line without a third run.
 - τ³-bench's simulated customer is the public board's model (GPT-5.2 at low effort) and the judge of its
   natural-language assertions GPT-4.1, on one fixed account for all our runs.
-- For the founder: the judge model for BrowseComp-Plus's official score and WideSearch's free-text columns.
+- For the founder: the judge model for WideSearch's free-text columns (BrowseComp-Plus uses its own judge).
 - Later groups and their candidate benchmarks are in [benchmarks](benchmarks.md).

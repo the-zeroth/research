@@ -118,6 +118,7 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | τ³-bench banking (21 x 4) and retail (24 x 2) | MCP results whole up to 20 KiB, the default team, against without | banking mean 0.583; retail mean 0.729 | banking mean 0.536; retail mean 0.938 | banking 7 higher, 4 lower (p 0.27); retail 0 higher, 10 lower (p 0.001) | Not kept: banking short of +0.05, retail below its guard |
 | τ³-bench (80 x 2) | `customer_service` 0.4 against 0.1 | mean 0.794, 127 passed of 160 | mean 0.820, 255 of 312 | 15 higher, 15 lower | Not kept |
 | DA-Code held-out (40 x 3) | `data_analysis` 0.3 against the default team, both told their time limit | mean 0.517, 52 full of 120 | mean 0.469, 47 full of 120 | held out: sums only | Passes: the first new group ahead of the default team on a public benchmark's held-out part; ships with the app since 3 December and in the official catalog since 4 December |
+| BrowseComp-Plus (100 x 2) | `deep_research` 3.2 against 3.0: one fresh-context check of a single exact answer | judged mean 0.880, 176 right of 200 | judged mean 0.870, 174 of 200 | 7 higher, 5 lower (p 0.39) | Not kept: +0.01 where its rule needed +0.03, at 1.42 times the cost; deep research stays in the archive |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median
@@ -133,6 +134,42 @@ With repeats, the first passes' gaps to the default team narrowed. On BrowseComp
 of one attempt (by the benchmark's own judge, read from 4 December, 0.843 against 0.844: level, 7 higher and 9 lower); on τ³-bench, with four attempts a task each, 0.8125 against 0.1's 0.820 (14 higher, 13 lower). Customer service 0.2 handed off where
 the gold has no hand-off in 9% of its conversations, against 16% for 0.1 and 11% for the default team, and took a
 median 9.2 minutes against 6.3.
+
+## How much room the banks leave (4 December)
+
+Two readings of the latest versions' tuning trials, every trial read, asked what each group still loses and how much
+of it any general change could win.
+
+- **ITBench-AA, `site_deployment_ops` 1.16 (24 incidents x 3).** It loses 0.55 of the mean; about 0.10 is still
+  winnable by a diagnosis true to the recorded data. The rest sits in the bank:
+  - In the seven incidents that switch on a feature flag by editing the flag service's ConfigMap, the flag service
+    serves a copy made when its pod started and is not restarted, so by the record the flag never takes effect. The
+    injection also restarts the services that read the flag within two seconds, and those rollouts, without readiness
+    checks, are what break traffic. The group finds the edit in 20 of 21 trials, shows that it never acted, and names
+    the restarted workload; the ground truth names the ConfigMap.
+  - In three incidents the alerts the ground truth cites, or the only alert there is, first fired before the injected
+    change; in one of them the injected network policy, as recorded, admits all traffic.
+  - In two incidents the fault is not in the record at all (one more than our solvability check found); one ground
+    truth names a Namespace where the evidence and the task's "most specific object" point to its ResourceQuota; one
+    leaves out a second service that received the same fault and raised its own alert.
+
+  The only change that would score much higher on tuning would teach the group to name the change an operator made
+  over what the data shows went wrong. A real incident would get a worse diagnosis, so we do not build it. What is
+  left is direction-free: a script that prints the timeline's facts (changes, restarts, each alert's first firing,
+  errors per minute), for time rather than score.
+- **DA-Code, `data_analysis` 0.3 (80 tasks x 3).** It scores 50.5 of 80 and loses 29.5: gold defects 16.6 on 18
+  tasks, readings or conventions that no signal in the run separates 10.0 on 13 tasks, model quality on prediction
+  tasks 1.7, one chart point that only a direction push reaches 1.0, a stalled model reply 0.3. Two of the gold
+  defects are new: a regression task whose test file has no ID column, so even the gold's own values score below zero
+  once the checker sorts by ID, and a classification task whose checker turns the requested probabilities into zeros,
+  so every attempt of every arm scores the same 0.617. 0.3's own changes paid 3.3 of its 4.4 points over 0.2. The
+  group's texts can still win about 0.3 to 1.0 points, below the 2.0 a new version must show on this bank, so the next
+  version waits; the defective tasks are to be replaced from the seeded reserve before the bank measures another one.
+  The tuning runs of 0.2 and 0.3 predate the host's time-limit notice (B5), which the default team's reference run
+  had: its lead on prediction tasks (9.7 against 9.0) is mostly that notice. Every trial of every arm also waits
+  about 50 seconds before its first model reply, most likely while the fresh container fetches the built-in
+  embedding model (13 seconds on the first pass); arms launched together wait alike, so comparisons stay fair, and
+  the wait is the host's to remove for benchmark runs.
 
 ## Considered and set aside for now
 
