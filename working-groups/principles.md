@@ -57,6 +57,17 @@ yardstick (Terminal-Bench 4.1); the others get one where a fitting benchmark exi
 - The model is fixed while we tune a group (GPT-6.2 Sol at the time of writing), and the comparison that matters is
   with the board's rows on the same model.
 
+## What ships
+
+Decided by the founder on 3 December 2026. Only a group that has passed its task list or its domain's public
+benchmark ships to users; the groups no measurement backed left the product for the archive that day: the research
+group, the video, film, 3D-scene and script studios, and the product evaluation lab. A specialised group must also
+beat the general team it would take work from: on BrowseComp-Plus's tuning part the research group scored 67 against
+the software development group's 73 (the default team), while the data analysis group beat it on DA-Code's held-out
+part. An archived group comes back only when a version of it beats the default team on its domain's benchmark.
+Groups that product features are built on (the three shop groups, the self-improvement lab, the image studio) stay
+until we know whether those features should depend on a group at all.
+
 ## When the benchmark and real use disagree
 
 When a group's users need something its benchmark does not measure, we add a gap task; we do not bend the benchmark
