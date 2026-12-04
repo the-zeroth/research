@@ -46,6 +46,10 @@ We reran every validation ourselves before accepting a bank. What we changed or 
   holds, read wording literally, or check what sits in pictures. So this bank compares arms; its scores are not
   GDPval's published scale. The dataset declares no licence, so it serves internal evaluation only, and its content
   stays out of this repository.
+  First pass (4 December, the 72 tuning tasks x2, the same build and time): the office group 0.838, the default
+  team 0.838 (31 tasks higher, 30 lower); median 16.6 against 18.0 minutes, 1.29 against 1.33 US dollars a trial.
+  Both arms score above the experts' own files, so on this bank too the office group is level with the general
+  lead, a little quicker and cheaper.
 - **τ³-bench.** The adapter fetches the benchmark's newest code, now a later major version, so we pinned the v1.0.1
   release the board uses and added that release's banking grading fix. As shipped, the adapter put the simulated
   customer's API key into the agent's container, and the conversation it graded sat where the agent could rewrite it.
