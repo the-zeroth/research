@@ -131,8 +131,9 @@ gets three attempts in each arm; the numbers below move until they end.
   needs a harder office yardstick: this bank sits near 0.90 for every arm. From 4 December that yardstick is GDPval's
   office subset (108 tasks, rubrics scored by a model judge; [benchmarks](benchmarks.md)). Its first pass, 0.3
   against the default team, 72 tasks x2: 0.838 against 0.838, at 0.92 times the minutes. Carried by the general
-  group's lead instead, its skill changed no SpreadsheetBench score and saved no time (A17), so the office group
-  is archived and office work stays with the general group.
+  group's lead instead, its skill changed no SpreadsheetBench score and saved no time (A17): the pace belongs to the
+  group, not to its skill. Since it scores as the general group does in less time and at less cost, it ships
+  and is published on its own (5 December), with SpreadsheetBench Verified's split as its catalog gate.
 - **Customer service, τ³-bench (80 conversations):** 68 against 68 (five won each way): airline and telecom solved in
   both arms, banking 11 against 13 of 21, retail 22 against 20 of 24. In the first 50 conversations every loss is a write
   to the business's database that is missing, wrong or extra; none is a wrong message. The group's agent thought less
