@@ -78,7 +78,10 @@ validation cases from the real attempts, and every recorded trial of that task w
   and cost, how it compares with the general group and with the best public results, and what makes that
   comparison approximate. The text lives outside the group's package, so it changes without a new version.
 - Published by 5 December: deployment and operations 1.10, 1.13, 1.15 and 1.16; data analysis 0.3; office
-  documents 0.3; front-end design 2.6 and 2.7; the general group 7.6.
+  documents 0.3; front-end design 2.6 and 2.7; the general group 7.6 and 8.0. The general group 8.0 tied 7.6 on
+  its list (16 of 20 runs, 8 of 10 held out) but took longer and cost more (a median of 47 against 38 minutes,
+  5.16 against 3.70 US dollars a run), so by the rule above it is not an improvement there; it was published
+  because it is the version the product ships, and its description gives its own time and cost.
 
 ## What transfers
 
