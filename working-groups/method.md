@@ -68,9 +68,17 @@ validation cases from the real attempts, and every recorded trial of that task w
   and the held-out sums are not lower than the control's.
 - It is **published** to The One's official group catalog when its record on the group's list passes the publish
   gate (`group_gate.py` in the product repository): its mean over the compared tasks is not lower than the
-  baseline's, no task has fallen beyond chance, and its held-out sums are not lower. A tie does not count as an
-  improvement.
-- Three versions of the deployment and operations group have been published this way (1.10, 1.13, 1.15).
+  baseline's, no task has fallen beyond chance, and its held-out sums are not lower. A tie in score counts as an
+  improvement when the version takes less time or costs less (the founder, 5 December); a tie at the same time and
+  cost does not.
+- A small change (wording, a fixed script, an example) runs no list: the new version carries the last measured
+  record, naming the version that was measured and why the change is small (5 December). A change to the roles,
+  tools, model slots, the workflow or the way an agent works runs the list again.
+- Each published group's description on the catalog's website says which benchmark measured it, its score, time
+  and cost, how it compares with the general group and with the best public results, and what makes that
+  comparison approximate. The text lives outside the group's package, so it changes without a new version.
+- Published by 5 December: deployment and operations 1.10, 1.13, 1.15 and 1.16; data analysis 0.3; office
+  documents 0.3; front-end design 2.6 and 2.7; the general group 7.6.
 
 ## What transfers
 
