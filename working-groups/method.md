@@ -81,7 +81,9 @@ validation cases from the real attempts, and every recorded trial of that task w
   documents 0.3; front-end design 2.6 and 2.7; the general group 7.6 and 8.0. The general group 8.0 tied 7.6 on
   its list (16 of 20 runs, 8 of 10 held out) but took longer and cost more (a median of 47 against 38 minutes,
   5.16 against 3.70 US dollars a run), so by the rule above it is not an improvement there; it was published
-  because it is the version the product ships, and its description gives its own time and cost.
+  because it is the version the product ships, and its description gives its own time and cost. B8 later traced
+  the extra time and cost to the end-time line these were the first runs to carry, not to the group, and the
+  description now says that its runs tell the team a limit the app does not set.
 
 ## What transfers
 
