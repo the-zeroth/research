@@ -134,6 +134,8 @@ gets three attempts in each arm; the numbers below move until they end.
   group's lead instead, its skill changed no SpreadsheetBench score and saved no time (A17): the pace belongs to the
   group, not to its skill. Since it scores as the general group does in less time and at less cost, it ships
   and is published on its own (5 December), with SpreadsheetBench Verified's split as its catalog gate.
+  On the bank's 40 held-out tasks (7 December, two attempts each, beside the default team on a later build): full
+  marks 72 against 73 of 80, at 0.86 times the minutes and 0.86 times the cost.
 - **Customer service, τ³-bench (80 conversations):** 68 against 68 (five won each way): airline and telecom solved in
   both arms, banking 11 against 13 of 21, retail 22 against 20 of 24. In the first 50 conversations every loss is a write
   to the business's database that is missing, wrong or extra; none is a wrong message. The group's agent thought less
