@@ -210,6 +210,22 @@ repository, gets its own yardstick, chosen on 7 December:
   two and missed the same third, each passing 294 of that task's 299 new tests: both put the fix in the
   framework-specific path the issue described, while the maintainers' tests exercise the shared layer beneath it. The
   coding group took a median 12 minutes against 18, at 0.82 times the cost.
+- **The first pass** (the 74 tuning tasks, one attempt per arm, open network): the coding group 0.1 (one engineer who
+  owns the change, with a skill for repository changes) and the general group each resolved 46 as graded, 4 tasks
+  better each way; the coding group took 0.92 times the minutes at 0.90 times the cost. But both groups searched GitHub
+  for the issue, and five trials reached the very pull request being graded (its page, its files or its diff); four of
+  them passed. By the rule set beforehand they count as failures: 43 against 45. Most failures fix the reported case
+  but not every case the maintainers test: the async or streaming twin of the changed function, another implementation
+  of the same interface, a variant of the input. In 20 of the coding group's 28 failures and 19 of the general
+  group's, the agent had changed every source file the reference fix changes: the misses are in what the change
+  covers, not where it is.
+- **The network is locked since** ([lessons](lessons.md), G28): while the agent works it reaches only the model
+  endpoint, as in SWE-Bench Pro's protocol; the environment and the grading keep the open network, so grading is
+  unchanged. Harbor 0.26 does this per phase, with a sidecar proxy that lets a connection through by its TLS server
+  name. On a host whose Docker DNS upstream is not a loopback address, no name resolves under that allowlist (the proxy
+  dials by name, and the sidecar's own firewall drops the resolver's forwarded query); pinning the endpoint's address
+  in the sidecar's hosts file fixes it. A one-task check under the lock: both groups resolved it, every model call went
+  through, and other hosts failed at once.
 
 ## Considered and set aside for now
 
