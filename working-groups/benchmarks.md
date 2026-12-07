@@ -18,6 +18,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Customer service | new: customer service | **τ³-bench**: 375 conversations under a written policy in airline, retail, telecom and banking, judged on the final database state; MIT | EnterpriseOps-Gym customer and IT service domains: SQL checks on the final state, no simulated user; Apache-2.0 | Bank ready: 80 tuning and 40 held-out conversations; the simulated customer's and the judge's model and account are the founder's choice |
 | Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction is in our own words (below) |
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
+| Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Bank ready (7 Dec): 74 tuning and 37 held-out tasks (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -177,6 +178,38 @@ of it any general change could win.
   about 50 seconds before its first model reply, most likely while the fresh container fetches the built-in
   embedding model (13 seconds on the first pass); arms launched together wait alike, so comparisons stay fair, and
   the wait is the host's to remove for benchmark runs.
+
+## Code changes: SWE-rebench (7 December)
+
+Terminal-Bench 4.1 stays the general group's yardstick: it suits comparing harnesses, but it is a poor tuning
+yardstick for everyday coding, since its tasks are not daily work, its scores barely move with how a team is built,
+and it is small and costly (4 December). A dedicated coding group, for fixes and features in a person's own
+repository, gets its own yardstick, chosen on 7 December:
+
+- **SWE-rebench's July 2026 window** (Nebius): 111 issue-resolution tasks from 65 repositories in Go (21), Java (21),
+  Python (20), Rust (25) and TypeScript (24), pull requests opened between 15 May and 15 June 2026, each graded by the
+  repository's own tests: the new tests from the fix and the existing ones around it. CC BY 4.0, the repositories
+  under their own licences. One of its authors keeps a Harbor version with prebuilt images whose test dependencies
+  are cached for offline runs. Its board runs every model in one simple scaffold and lists agents beside them: the
+  best model 64.5%, GPT-5.6 Sol 62.3%, Claude Code 60.4%, Codex 58.0%; no GPT-6 row yet.
+- **Set aside:** SWE-Bench Pro's second public version (642 tasks, September 2026), where the frontier scores 82 to
+  98% and whose makers say the public repositories and fixes were on the web before today's models were trained
+  (only their private set is clean); SWE-rebench V2 (32,079 tasks in 20 languages), a training corpus whose tasks end
+  in October 2025, not an evaluation set; Multi-SWE-bench (2025), older than the model, whose languages the July
+  window already covers.
+- **Freshness:** GPT-6.2 Sol's stated knowledge cutoff is 1 June 2026, so 42 of the 111 tasks were opened after it.
+  By the board's own rule every task is possibly contaminated for a model released after it; we read the newer tasks
+  apart.
+- **The bank:** split by a seed and by language into 74 tuning and 37 held-out tasks, with no reserve. The tasks keep
+  the benchmark's limits (one CPU, 4 GB, 50 minutes) and its open network. Before any run, the reference fix passes and
+  an untouched repository fails; in every image checked, the repository's history stops at the task's starting
+  commit and none of the fixed files exists among its stored objects, so the fix cannot be read from the repository.
+  The open network is read instead: each trial's fetches are checked, and a trial that read the repository's later
+  code counts as a failure.
+- **A first smoke** (three tuning tasks, one attempt per arm): the coding group and the general group passed the same
+  two and missed the same third, each passing 294 of that task's 299 new tests: both put the fix in the
+  framework-specific path the issue described, while the maintainers' tests exercise the shared layer beneath it. The
+  coding group took a median 12 minutes against 18, at 0.82 times the cost.
 
 ## Considered and set aside for now
 
