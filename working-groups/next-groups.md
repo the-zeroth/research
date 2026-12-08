@@ -157,7 +157,8 @@ gets three attempts in each arm; the numbers below move until they end.
   need. Version 0.4 keeps maximum effort and adds two lines, each read only on its signal: a transfer does not end
   the conversation, so a customer who writes after one is answered; and what tools given to the customer return is
   shown to the customer, not to the agent. It scored 0.794 against 0.1's 0.820 and fixed neither target (C16), so 0.1
-  stays the base; the second version of the knowledge-base visibility change was not kept either (F11).
+  stays the base; the second version of the knowledge-base visibility change was not kept either (F11, F12), and
+  its third joined the host for the time it saves (F14).
 - **Deployment and operations, ITBench-AA (24 incidents):** a mean 0.394 against 0.389, 7 full marks each. Version
   1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
   configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong
@@ -197,8 +198,10 @@ way then takes the held-out part, read as sums.
   sums, for the versions that pass.
 - Host fixes outside the groups, measured on the default team: the time left shown to the agent (B5) passed on DA-Code
   (B6) and held its SpreadsheetBench guard, and has been part of the host since 3 December. MCP results shown whole
-  (F7) came out level on banking in its first version (F10) and fell in retail in its second, a fall traced to the
-  simulated customer (F11); the founder closed that line without a third run.
+  (F7) came out level on banking in its first version (F10), and its second fell in retail, where its only change
+  was sending each small result once (F11, F12). The third keeps one copy only of a result that would otherwise be stored,
+  so retail runs exactly as before; banking's passes stayed level at 0.88 times the minutes (F14), and it has been
+  part of the host since 8 December for the time it saves.
 - τ³-bench's simulated customer is the public board's model (GPT-5.2 at low effort) and the judge of its
   natural-language assertions GPT-4.1, on one fixed account for all our runs.
 - For the founder: the judge model for WideSearch's free-text columns (BrowseComp-Plus uses its own judge).
