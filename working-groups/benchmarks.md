@@ -18,7 +18,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Customer service | new: customer service | **τ³-bench**: 375 conversations under a written policy in airline, retail, telecom and banking, judged on the final database state; MIT | EnterpriseOps-Gym customer and IT service domains: SQL checks on the final state, no simulated user; Apache-2.0 | Bank ready: 80 tuning and 40 held-out conversations; the simulated customer's and the judge's model and account are the founder's choice |
 | Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction is in our own words (below) |
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
-| Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Bank ready (7 Dec): 74 tuning and 37 held-out tasks (below) |
+| Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -238,6 +238,27 @@ repository, gets its own yardstick, chosen on 7 December:
   0.1 (42 against 40, at 0.89 times the general group's cost) goes to the held-out check against the general group.
   Before it, a rebuilt bank had broken one task's line endings; a byte comparison and the reference fixes caught it
   ([lessons](lessons.md), G29).
+- **The final check** (8 December). The rule was set before the runs:
+  - It passes on more resolved trials than the general group.
+  - Or at most one fewer, with median minutes and total cost both at most 0.90 times the general group's.
+  - A trial a provider refused counts as a failure.
+
+  The setup: the 37 held-out tasks, two attempts each, both groups on one build at the same time, network locked, read
+  only as sums.
+  - **Result:** both resolved 46 of 74. The coding group took 0.86 times the general group's median minutes at 0.85
+    times its cost, so it passes.
+  - **Refusals:** four of the coding group's trials, on three tasks, met provider refusals and failed; none of the
+    general group's did. Left out, they give 46 of 70 against 46 of 74.
+  - **Ungraded trials:** two of the general group's trials could not be graded. The agent had added a test file at the
+    very path the maintainers' tests create, so their patch did not apply, and the benchmark counts that as unresolved.
+  - **Gateway change:** midway through, the model gateway changed how it carries requests, for both groups at once. On
+    the part after the change, the cost ratio is 0.84.
+  - **Guard:** our own list of changes to this product (10 tasks twice, plus 5 held out twice): 15 of 20 against 15 of
+    20, every task level; held out, 8 of 10 against 7 of 10.
+
+  Across both passes and the final check, the coding group resolves about as many tasks as the general group, at 0.85
+  to 0.9 times the cost and in less time; the two levers tried on it moved nothing. It ships at 0.1 and is published to the
+  official catalog; SWE-rebench's split becomes its task list for the publish gate: the tuning tasks by name, the held-out ones only as digests.
 
 ## Considered and set aside for now
 
