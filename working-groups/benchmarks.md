@@ -226,6 +226,18 @@ repository, gets its own yardstick, chosen on 7 December:
   dials by name, and the sidecar's own firewall drops the resolver's forwarded query); pinning the endpoint's address
   in the sidecar's hosts file fixes it. A one-task check under the lock: both groups resolved it, every model call went
   through, and other hosts failed at once.
+- **The second pass** (73 of the 74 tuning tasks: the one a provider refused in the first pass is not run again; one
+  attempt per arm, network locked): the coding group 0.1 resolved 42, 0.2 41, 0.3 42, the general group 40. Version
+  0.2 adds a script that lists the other definitions of each changed name (its async and streaming forms, other
+  implementations beside it) and a numbered list of the request's cases, each needing a passing test; 0.3 adds an
+  acceptance tester that sees only the request and writes the tests the maintainers would add, outside the
+  repository. Both ran in every trial and moved nothing: 0.2 one task below 0.1, 0.3 level with it at 1.6 times the
+  cost. No gap is beyond chance (sign tests p 0.63 and above). The largest failure class in every arm is still a change
+  in the right place that misses some of the maintainers' cases. Two provider refusals, each in one arm, fell on tasks
+  no arm resolved, so counting them as failures or leaving them out reads the same. By the rule set before the pass,
+  0.1 (42 against 40, at 0.89 times the general group's cost) goes to the held-out check against the general group.
+  Before it, a rebuilt bank had broken one task's line endings; a byte comparison and the reference fixes caught it
+  ([lessons](lessons.md), G29).
 
 ## Considered and set aside for now
 
