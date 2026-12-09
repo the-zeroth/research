@@ -163,7 +163,9 @@ gets three attempts in each arm; the numbers below move until they end.
   0.1 had passed as many as the default team at 0.74 times the minutes and 0.89 times the cost, so 0.1 went to the
   bank's 40 held-out conversations (8 December, two attempts each, beside the default team at the same time on one
   build): 65 against 66 of 80 passed, at 0.64 times the minutes and 0.84 times the cost. It ships in the factory Space
-  at 0.1 (8 December); τ³-bench is not yet a task list for the catalog gate, so it is not yet published on its own.
+  at 0.1 (8 December). On 9 December τ³-bench became its task list for the catalog gate (the 80 tuning tasks by
+  name, the 40 held-out ones as digests), with 0.1's tuning runs and held-out sums as the baseline, and the group
+  was published on its own.
 - **Deployment and operations, ITBench-AA (24 incidents):** a mean 0.394 against 0.389, 7 full marks each. Version
   1.16 adds a skill read only when a request asks what caused an incident: the cause is the change (a flag or
   configuration value, a policy, a quota, an experiment, a version), what fails is its effect, and what was wrong
