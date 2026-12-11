@@ -129,6 +129,7 @@ written down before the run ([next groups](next-groups.md)). Results as they lan
 | SpreadsheetBench Verified held-out (40 x 2) | `office_documents` 0.3 against the default team, on a later build and model route | 72 full of 80; mean 4.05 minutes, $0.25 a trial | 73 full of 80; mean 4.70 minutes, $0.28 | held out: sums only | Holds: the same score in 0.86 times the time and at 0.86 times the cost, as on the tuning tasks (0.87 and 0.92 times); means, not medians, so its minutes and dollars compare only within the row |
 | τ³-bench held-out (40 x 2) | `customer_service` 0.1 against the default team, both told their time limit | 65 passed of 80; mean 3.06 minutes, $0.545 a trial | 66 of 80; mean 4.82 minutes, $0.652 | held out: sums only | Holds: one pass fewer of 80 in 0.64 times the time and at 0.84 times the cost (on the tuning tasks 0.74 and 0.89 times); ships with the app since 8 December and, with τ³-bench as its task list, in the official catalog since 9 December |
 | ITBench-AA (24 x 3) | `site_deployment_ops` 1.18 against 1.16: the orchestrator at maximum effort (the coding slot) | mean 0.507, 32 full of 72; median 8.7 minutes, $0.64 a trial | mean 0.419, 26 full of 72; median 6.6 minutes, $0.55 | 6 higher, 1 lower (one-sided sign test p 0.062) | Passes its rule, our own operations list as a guard (39 against 38 of 40) and both held-out parts (ITBench-AA's 16 held-out incidents: mean 0.604 against 0.562, 29 against 27 of 48 full marks; the list's held-out tasks 6 of 10, as before); shipped and published as 1.18 |
+| SpreadsheetBench 2 Verified (80 x 2) | `office_documents` 0.3.1 against the default team: the first pass on the new bank | mean 0.369, 59 full of 160; median 8.0 minutes, $0.74 a trial | mean 0.381, 61 full of 160; median 8.0 minutes, $0.77 | 6 higher, 8 lower | Level. The starting point: about 7 points under the board's GPT row (GPT-6.2 Astra at maximum effort, 44.13%) and 32 under its top (Fable 5.2 at maximum effort, 70.04%), which ran all 247 tasks with their own harnesses |
 
 1.16's gain came from listing less: false positives a trial 0.85 against 1.74, entities named 1.39 against 2.32,
 while trials that found every cause stayed level (39 against 38). Cost a trial 0.49 against 0.51 US dollars, median
@@ -190,6 +191,19 @@ of it any general change could win.
   tasks, two up and one down, the same in every arm, so the bank stays as it is. On this bank no general change to a
   group wins the last 9% honestly. The makers' successor, SpreadsheetBench 2 Verified (247 financial-model tasks,
   December 2026), is the candidate next yardstick for the office group.
+
+- **SpreadsheetBench 2 Verified, the office group and the default team (80 tuning tasks x 2 each, read 11
+  December).** The new bank, the office group's tuning bank from 11 December: 247 tasks of debugging, financial
+  modelling and templates, packed and graded with the makers' own harness in their pinned image, and split by source
+  model into 80 tuning and 40 held-out tasks; the makers' own edits score 1 and the untouched input 0 on all 120.
+  Both arms lose 43 of the 80 tasks in every run, 29 of them among the 32 debugging tasks, where each workbook
+  carries one seeded fault and the request asks to audit and fix the whole file. Every failed debugging run also
+  changed values the author had chosen: guards added to formulas, discounting and tax conventions rewritten, lines
+  relabelled, sensitivity tables rebuilt, a median of 52 such cells a run. In 61 of those 118 runs the seeded fault
+  itself had been fixed, so the collateral edits alone failed them. The financial-model and template misses are
+  other formulas, opposite signs and cells left empty in what the team built, with no single shape. The next
+  version asks an audit to fix only where the file disagrees with itself and to leave the author's choices; it runs
+  beside 0.3.1.
 
 ## Code changes: SWE-rebench (7 December)
 
