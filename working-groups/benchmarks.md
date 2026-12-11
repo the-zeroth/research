@@ -179,6 +179,16 @@ of it any general change could win.
   about 50 seconds before its first model reply, most likely while the fresh container fetches the built-in
   embedding model (13 seconds on the first pass); arms launched together wait alike, so comparisons stay fair, and
   the wait is the host's to remove for benchmark runs.
+- **SpreadsheetBench Verified, every arm (80 tuning tasks, nine arms, 1,450 graded runs; read 11 December).** The arms
+  score 0.892 together, and the last 9% sits in seven tasks that every arm loses in the same way; every other miss is
+  one or two runs across all arms. Four of the seven are the bank's: two gold answers that no answer faithful to the
+  request reaches (the gold's own formula drops a coupon; the gold's formulas point into a workbook on its makers'
+  disk), and two where LibreOffice, recalculating the gold's Excel formulas, turns them into other values. Three are
+  requests that contradict themselves or leave a choice, where the agents took the reading a person would. None is a
+  misreading. Grading every delivered workbook again against the gold's stored Excel values instead changes three
+  tasks, two up and one down, the same in every arm, so the bank stays as it is. On this bank no general change to a
+  group wins the last 9% honestly. The makers' successor, SpreadsheetBench 2 Verified (247 financial-model tasks,
+  December 2026), is the candidate next yardstick for the office group.
 
 ## Code changes: SWE-rebench (7 December)
 
