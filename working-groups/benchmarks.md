@@ -260,6 +260,9 @@ repository, gets its own yardstick, chosen on 7 December:
   Across both passes and the final check, the coding group resolves about as many tasks as the general group, at 0.85
   to 0.9 times the cost and in less time; the two levers tried on it moved nothing. It ships at 0.1 and is published to the
   official catalog; SWE-rebench's split becomes its task list for the publish gate: the tuning tasks by name, the held-out ones only as digests.
+  From 11 December the main assistant sends it code to write, fix or change; until then its text gave all code
+  to the general group, and in a replay of the assistant's decisions the coding group got none of it
+  ([lessons](lessons.md), C19).
 
 ## Considered and set aside for now
 
