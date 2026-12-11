@@ -4,7 +4,7 @@
 
 The question: can a team of agents on a fixed model (GPT-6.2 Sol) make web pages that are both creative and finished,
 at the level of sites that win Awwwards Site of the Day or of the Year? This note records what we tried from 23 November
-to 2 December 2026, in order, with the negative results.
+to 11 December 2026, in order, with the negative results.
 
 Two teams in The One build pages. `frontend_design_studio` (a director, an implementer and a reviewer) is the
 specialised group. The default lead (one solution lead with helpers it can start) takes most site work when the main
@@ -251,6 +251,16 @@ The version carrying all of it then ran the whole list against the shipped studi
 rose to 1 of 2, four other tasks each lost a trial, and the mean of ten fell from 0.90 to 0.75, more than chance
 allows at the gate's bar (p 0.19). It was not shipped, and tuning on that one task stopped (C18). One trial's check
 had crashed on a preview server the team left running and was scored again from its saved board (G27).
+
+## Phase 5 (4 to 11 Dec): choosing among finished sites, and a lead that was chance
+
+A GPT reader picking from the judges' own picture sheets came close to the Opus judges' best of three (A16), so a
+shortlist run was built: three studios build the request separately on one machine, and the person picks, or a juror
+reading the sheets when no one answers. Its pick was no better than the run's other options, so it was not shipped,
+but its studios' sites read as more creative than single studio runs (+0.46, A18). Three registered tests then took
+that lead apart: the sentence telling the studios they are one of three did nothing (A18), five hours instead of three
+gave a single studio nothing (A19), and the shortlist's runs themselves, 18 against 18 single studio runs, came out at
+-0.03 (A20). The lead was chance. The shortlist costs 3.3 times a studio run and stays out.
 
 ## What we take from it
 
