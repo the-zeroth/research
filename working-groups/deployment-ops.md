@@ -44,9 +44,11 @@ the inputs that fail.
 | 1.14 | The engineer on the maximum-effort coding slot instead of a fast one | One guard fell (3 of 6 against 9 of 10); 1.65 times the cost, twice the minutes | Not shipped |
 | 1.15 | "A stated rule's whole kind is the list": measure the rule on every member as the product reads it, report start and result counts | The two hardest new tasks 7 of 8 against 2 of 8 (p 0.02); readable mean 0.912 against 0.892; held-out 6 of 10 against 6 of 10 | **Shipped and published** |
 | 1.16 | A skill read only when a request asks what caused an incident: the cause is the change, what fails is its effect, what was wrong before stays out | Public incident bank (ITBench-AA), 24 tuning incidents x 3 beside 1.15: mean 0.449 against 0.382, full marks 27 against 22 of 72, 7 incidents better and none worse (p 0.008); fewer false positives (0.85 against 1.74 a trial) | Shipped and published (2 December): our operations list 0.950 against 1.15's 0.912, held-out 6 of 10 as before; ITBench-AA's held-out incidents 29 against 27 of 48 full marks |
+| 1.17 | A script in the incident skill that lays out the recorded events as a timeline of facts | Public incident bank, 24 tuning incidents x 3 beside 1.16: mean 0.420 against 0.461, 1 incident higher and 5 lower; no time saved, more false positives | Not shipped |
+| 1.18 | The orchestrator on the maximum-effort coding slot instead of the high-effort planning slot (on the incident bank it makes every step itself) | Public incident bank, 24 tuning incidents x 3 beside 1.16: mean 0.507 against 0.419, full marks 32 against 26 of 72, 6 incidents higher and 1 lower (p 0.062); our own list 39 against 38 of 40; held out: 16 incidents x 3, mean 0.604 against 0.562, and the list's held-out tasks 6 of 10 as before; on the incident bank 1.3 times the minutes and 1.16 times the cost | **Shipped and published** (11 December) |
 
 After 1.15 the founder paused new levers for this group (27 November). On 2 December, after the public banks' first
-passes, the founder asked for every group to be improved from its results; 1.16 is this group's step.
+passes, the founder asked for every group to be improved from its results; 1.16 is this group's step. On 11 December the founder asked us to keep closing the largest gaps to the public boards, operations and office documents first; 1.18 is this group's step there.
 
 ## What we learned
 
