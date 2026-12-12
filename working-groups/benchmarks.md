@@ -19,7 +19,6 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction is in our own words (below) |
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
-| Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec): 80 tuning and 40 held-out tasks, checked without any model (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -300,66 +299,13 @@ repository, gets its own yardstick, chosen on 7 December:
   says so (C20). Until then its text gave all code to the general group, and in a replay of the assistant's
   decisions the coding group got none of it ([lessons](lessons.md)).
 
-## Back-office operations: EnterpriseOps-Gym (12 December)
-
-Enterprise surveys rank cross-tool workflow automation and internal process automation among the top uses of agents,
-after coding and data analysis. A back-office group does that work in a company's own systems: HR cases, IT service
-tickets, customer-service records, mail, calendars, chat teams and shared drives, under the company's written policy.
-Its yardstick, chosen on 12 December:
-
-- **EnterpriseOps-Gym** (ServiceNow AI Research with Mila, 2026): 1,150 tasks written by domain experts in eight
-  domains (calendar, customer service, drive, email, HR, IT service, teams, and tasks across two of them). Each domain
-  is a working application with its own database, whose tools the agent calls over MCP; every task starts from a
-  fresh snapshot, and every public check is a SQL query on the final state (3,490 checks): no judge and no simulated
-  user. 60% is public: 649 tasks. Code and data are Apache-2.0 (since 30 April 2026); the paper's text is CC BY-NC-SA.
-  The makers' fixes of 3 June 2026 change ten public tasks' prompts or checks, and the bank has them.
-- **The board:** Artificial Analysis runs every model on the whole set, the private 40% included, in its own harness:
-  the best model 51.1%, the best GPT model 46.6% (GPT-5.5), GPT-5.6 Sol 42.9%, **GPT-6.2 Sol 28.9%** (HR 9, IT
-  service 15, cross-domain 22, teams 27, customer service, calendar and drive 43, email 47). Our model is far from
-  the top here, and our public-only scores compare with the board approximately.
-- **Its neighbours, and why this one first.** τ³-bench (ours, customer service) measures a conversation with a
-  simulated customer under a policy; EnterpriseOps-Gym measures one request carried out across company systems,
-  scored on the final state with no second model. Its customer-service domain overlaps; the other seven do not.
-  APEX-Agents (Mercor: 480 professional-services tasks in banking, consulting and law, with files) is CC BY 4.0 but
-  gated, its terms forbid "training, fine-tuning, or parameter fitting", which tuning a product's prompts on it may
-  count as, and a model judges each task against a rubric. It suits a later professional-services group whose judge we
-  name; the deterministic set comes first.
-- **Scored as its own harness scores.** The harness keeps checks in a table by name, so a later check of the same name
-  replaces an earlier one: in 100 of the 649 tasks, 537 of the 3,490 checks never count. It compares each value with
-  `==` and no type conversion: 20 tasks have a check that expects the text "1" where its query returns the number 1, so
-  no run ever passes them (one of them is held out). The reward keeps both, as the benchmark's own harness scores;
-  every-check success is recorded beside it ([lessons](lessons.md), G30).
-- **Tasks to refuse.** The paper's 30 tasks to refuse (a missing permission, a failed condition) are scored by checks
-  that nothing changed, so an untouched run passes them. The public 649 hold at most one: on the seeded data a single
-  task passes untouched, in the reserve; no tuning or held-out task does, and the nop runs agree ({NOP_RESULT}). Refusing a whole
-  request is measured only in the private part; refusing part of one is measured here, where a check requires that a
-  record the user may not change is left as it was.
-- **The bank:** split by a seed and by domain into 80 tuning and 40 held-out tasks (calendar 7 and 4, customer service
-  13 and 6, drive 8 and 4, email 8 and 4, HR 13 and 6, cross-domain 11 and 6, IT service 13 and 6, teams 7 and 4); the
-  other 529 are a reserve. A trial runs the agent's container and, per application, its server (about 100 MB), a
-  gateway and a one-off seeding run: four containers, six for a cross-domain task, up in 5 to 15 seconds. The gateway
-  adds the task's identity, offers only the task's tools and keeps the database endpoint for the grader. While the
-  agent works it reaches only the model endpoint and the task's gateways (G28); a probe from its place found the tools
-  as selected, the grader's endpoints refused, and the servers and every other host unreachable.
-- **Checked without any model.** EnterpriseOps-Gym publishes no solutions, so reference runs were written through each
-  task's own tools for {REF_TASKS} tuning tasks across all eight domains, each with an honest alternative and planted
-  defects: {REF_RESULT}. They found four tuning tasks that no honest run passes, replaced from the reserve (the
-  held-out part is unchanged): an identity that cannot reach the mailbox its checks read; an attendee check met only by
-  inventing an email address (the application makes a user of any address); and two of the text-against-number checks.
-  Each was then looked for over all 649 tasks: one, one and twenty ([lessons](lessons.md), G31).
-- **Also found.** In an IT-service task the policy says the system sets priority from impact and urgency, but the
-  application does not, and the checks expect the policy's value: an agent has to set it and read it back. Harbor's
-  network lock starts only if a probe container starts within 30 seconds; on our loaded host it took 17 to 36, and
-  every trial of a job whose probe missed stops before any container starts. Such a job is void and is run again.
-
-Status: the bank is ready for a first pass, the starter group against the general group on the 80 tuning tasks
-([next groups](next-groups.md)).
-
 ## Considered and set aside for now
 
 - **Legal**: Harvey LAB (2,010 legal deliverables, MIT, far from saturated: the best GPT model scored about 5% on the
   held-out board) is a strong candidate for a legal group, but every criterion is graded by model judges, and the
   official profile pairs a Claude and a GPT judge.
+- **Back-office operations**: EnterpriseOps-Gym's eight enterprise apps (1,150 tasks, deterministic) fit a later
+  operations-in-company-tools group.
 - **Browser work on self-hosted sites**: WebArena-Verified (812 tasks, deterministic, offline) needs its six sites
   wrapped as task services.
 - **Computer use**: OSWorld-Verified is past human level and needs a virtual machine per task; OSWorld 2.0 is far from
