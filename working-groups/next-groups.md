@@ -199,6 +199,39 @@ way then takes the held-out part, read as sums.
   own list of real jobs, which stays as the gap set.
 - **Software development:** Terminal-Bench 4.1 stays; SWE-rebench's refreshed tasks as a cheaper check.
 
+## Back-office operations (12 December)
+
+Prepared on 12 December, when the founder asked about groups in directions where agents are used most. It starts at
+version 0.1 and stays out of the product until its first measurement.
+
+### Back-office operations (`back_office_ops`)
+
+- **For:** carrying out a request across a company's own systems under its written policy: HR cases, IT service
+  tickets, customer-service records, mail, calendars, chat teams and shared drives, and work that spans two of them.
+- **Yardstick:** EnterpriseOps-Gym, 80 tuning and 40 held-out tasks stratified by its eight domains, scored by SQL
+  checks on the final state of each application, with no judge and no simulated user ([benchmarks](benchmarks.md)).
+  The board puts GPT-6.2 Sol at 28.9%, lowest in HR (9%) and IT service (15%), so the first pass has room to show a
+  difference. Some checks require a record to stay as it was: the part of a request the policy forbids or the user may
+  not make passes only if nothing changes.
+- **Starting structure:** one operator on the coding slot at maximum effort, with no helpers. The work is a precise
+  sequence of reads and writes under one policy; the benchmark's makers found that splitting it into a planner and
+  executors did not help, and every loss in our customer-service pass was a write that was missing, wrong or extra.
+  Its skill states facts and checks, not steps: read the whole policy before acting; number every change the request
+  asks for; look up each record a change touches; before each write, check the conditions the policy puts on it;
+  write in dependency order (what a record points to exists first) and read each write back; before answering,
+  compare the final records with the numbered list.
+- **Rules on signals:** a failed condition or a permission the application denies means no change and a plain reason
+  (C3); a field the policy says the system derives, which the application left unchanged after the write, is set by
+  the policy's rule and read back; the request authorizes the changes it names, and nothing the records do not hold is
+  invented to complete one (an address, an identifier). No rule asks the agent to doubt what the person says: in the
+  customer service group's first pass such a line turned a doable request into a refusal.
+- **Overlap:** the customer service group (τ³-bench) shares the policy-following discipline, and EnterpriseOps-Gym's
+  customer-service domain is close to its work; the control is the general group on the same tasks at the same time.
+  If the skill holds, the general group can take it as the shop groups' work was taken (A14).
+- **First lever to screen, after the first pass:** an acceptance step in a fresh context that sees only the request,
+  the policy and the final records, and reports each numbered change as done, missing or extra (A6); and a reading
+  of where the operator loses HR and IT service tasks before any new words.
+
 ## What waits
 
 - Repeats on every bank, then each new version beside its control (rules above), then the held-out parts, read as
