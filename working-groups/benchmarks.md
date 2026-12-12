@@ -20,6 +20,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
 | Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec): 80 tuning and 40 held-out tasks, checked without any model (below) |
+| Computer use on a desktop | new: computer use | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank built (12 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; replays of the makers' runs running (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -361,6 +362,76 @@ Its yardstick, chosen on 12 December:
 Status: the bank is ready for a first pass, the starter group against the general group on the 80 tuning tasks
 ([next groups](next-groups.md)).
 
+## Computer use: OSWorld 2.0 (12 December)
+
+Computer use, an agent working a desktop's applications and web pages through screenshots, mouse and keyboard, is
+the open frontier among agent benchmarks: OSWorld-Verified is past human level, while its successor is far from it.
+
+- **The benchmark.** OSWorld 2.0 (XLANG Lab, June 2026; release osworld-v2.1 of 16 September, the makers'
+  recommended one): 108 long-horizon tasks on an Ubuntu desktop, a median of about 1.6 hours of skilled human work
+  each, across office, media, engineering, scientific and research applications and 31 self-hosted web services
+  (mail, chat, calendar, banking, video, travel, CRM, LaTeX and more), about 27 weighted checkpoints a task. A task
+  counts as complete only when every checkpoint passes; the partial score is the weighted share passed. Code and
+  task files are Apache-2.0; the task files and their assets are gated on Hugging Face so that agents cannot find
+  answers online, which we respect by keeping their content out of every report.
+- **Scores that need a model.** 11.53% of the score comes from a model judge on objective checklist items, and seven
+  tasks use a simulated user (six on the release's list); the makers run both on a Claude model. The tasks' own
+  default judges are GPT models, and the paper validated a GPT judge at 93-95% agreement with human annotators
+  (against 98.5% for the makers' pick), so ours run on gpt-6.3-astra, named in every report; board comparisons hold
+  only approximately on that part.
+- **The board, on our split.** The makers' archived run of GPT-6 Astra at maximum effort on this release completes
+  35.2% of all tasks (38 of 108; partial 73.2%) and 24 of our 72 tuning tasks (33.3%; partial 70.9%). The best
+  entry on the public board, Claude Opus 5 at maximum effort, completes 44.3%.
+- **The bank.** Split by a seed into 72 tuning and 36 held-out tasks, stratified by the release's own lists: the six
+  tasks on its simulated-user list, the other 25 of the 26 tasks that need the live internet and the 77 offline
+  tasks. All 108 count, the internet tasks included: the makers send their browser traffic through a residential
+  proxy, ours leaves through our usual VPS route, so a live site that blocks or challenges a datacenter exit can
+  fail a task that the makers' setup would not, and such failures are read apart. Each task runs in a fresh virtual
+  machine under KVM from the release's 15 GB disk image (4 cores and 8 GB; the guest's disk grown to leave about
+  21 GB free, as the makers' 80 GB volume does); a booted desktop uses about 3 GiB, and setup takes two to six
+  minutes before the agent starts. The release's web services run once for all trials, behind a local proxy that
+  serves their names to every machine. One departure in the guest: it resolves names through the virtual machine's
+  own DNS forwarder instead of the image's hard-coded public resolver, which on our network gave answers that led to
+  errors (the image's package mirror answered 400 Bad Request).
+- **Checked without any model.** An untouched run completes none of the 108 tasks and earns no partial credit on any
+  tuning task. The first such run found 14 tasks whose setup or scoring failed in our environment, every one for a
+  cause on our side, since fixed: a web service missing from the stack (its compose file starts with a byte-order
+  mark), the scorer not trusting a local site's certificate, a guest port that a task's setup polls, the guest's DNS,
+  task files too shallow for classes that find their assets by relative path, a web app started without its site name,
+  and tools the scorer runs on the harness host (ImageMagick, ffprobe, tesseract, headless LibreOffice): most of those
+  scorers catch a missing tool and score without it, which an untouched run cannot show, so the scoring service now
+  carries them all ([lessons](lessons.md), G33). All but four tasks now score: three cannot run here (two need a
+  GitLab server we do not host; one has several phases, and our service runs one) and are left out of both our score
+  and the reference's; one scorer raises on an untouched desktop (in an agent run a missing score counts as 0, as in
+  the makers' runner). Replays of the makers' recorded solving runs (51 tasks) check that a pass is reachable here;
+  they replay an adaptive run open-loop, on its own timeline, so a failed replay says either that our machine differs
+  or that the run does not replay (a terminal that opened slower, a paste that timed out). On the first environment,
+  before the fixes, 6 of 19 tuning replays completed.
+- **What an agent can reach.** A model-free probe from the agent's place found the desktop tools as offered, no task
+  file, scoring key or recorded run reachable from the agent's container or from the guest, and the internet through
+  our route. The release's image keeps the makers' own shell history in the user's home; we leave the image as the
+  makers' agents had it and count, in every agent trial, those whose agent reads a shell history or the home's hidden
+  files, read apart (counts only, never the history's content).
+- **How our product connects.** The makers' own hybrid runners put a coding agent inside the virtual machine with
+  its shell and a computer-use tool server; our adapter gives our teams the same: desktop tools over MCP
+  (screenshot, mouse, keyboard, the accessibility tree, a shell on that computer and a way to ask the person),
+  while the task files, the harness and the scoring stay in a separate service whose scoring needs a key the agent
+  never sees. Our computer-use Plugin drives macOS and Windows applications but has no Linux desktop backend, so it
+  does not run here as it is; the built-in browser can attach to the desktop's own Chrome through its debugging
+  port, as it attaches to a person's Chrome, provided it connects by IP address (Chrome refuses a host name there).
+- **The first pass and its reference.** One arm only: the computer-use group on the 72 tuning tasks, on
+  gpt-6.3-astra through our gateway. There is no control arm of our own; the reference is the makers' archived GPT-6
+  Astra run on this release, task by task on the tuning part (sums only on the held-out part), with the public board
+  beside it, and every comparison names what differs: the step limit, the scaffold, the judge model and the network
+  route. A trial whose environment failed before the agent started is run again once, and if it fails again it is
+  listed and left out of both scores. The makers report about 25.5 US dollars a task for GPT-5.5 at list prices,
+  about 1,850 dollars for the tuning part; the real cost is measured on the first trials, which take up to two
+  hours of agent time each.
+
+Status: the bank is built and checked by untouched runs; the replays of the makers' solving runs on the corrected
+environment are running, and the checker check (a replay cut short must fail, another model's solving run must
+pass) follows them.
+
 ## Against a bare agent of the same model (12 December)
 
 The founder read operations' gap to GPT-5.6 Sol's row on the incident board as a problem in our harness. To split
@@ -403,8 +474,6 @@ held-out parts as sums; list prices of the agent's calls ([lessons](lessons.md),
   official profile pairs a Claude and a GPT judge.
 - **Browser work on self-hosted sites**: WebArena-Verified (812 tasks, deterministic, offline) needs its six sites
   wrapped as task services.
-- **Computer use**: OSWorld-Verified is past human level and needs a virtual machine per task; OSWorld 2.0 is far from
-  saturated but newer.
 - **Science**: ScienceAgentBench (102 tasks, mostly deterministic) is small; ML engineering sets need a GPU.
 - **Finance**: the leading agentic set has only 50 public tasks and calls live services.
 - **Customer relationship management**: CRMArena-Pro and WorkArena need live third-party instances, and CRMArena's
