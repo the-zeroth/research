@@ -13,6 +13,7 @@ The One 各工作组的研究记录。每个工作组是为一类真实工作搭
 | What changed the results: a ledger · 什么改变了结果：经验账本 | [lessons.md](lessons.md) | [lessons.zh.md](lessons.zh.md) |
 | Public benchmarks by domain · 各领域的公开基准测试 | [benchmarks.md](benchmarks.md) | [benchmarks.zh.md](benchmarks.zh.md) |
 | The next groups · 接下来的工作组 | [next-groups.md](next-groups.md) | [next-groups.zh.md](next-groups.zh.md) |
+| Graph structure in the single-agent groups · 单智能体工作组的图结构 | [structure.md](structure.md) | [structure.zh.md](structure.zh.md) |
 | How we study working groups · 工作组的研究方法 | [method.md](method.md) | [method.zh.md](method.zh.md) |
 | Front-end design group · 前端设计组 | [frontend-design.md](frontend-design.md) | [frontend-design.zh.md](frontend-design.zh.md) |
 | Deployment and operations group · 部署运维组 | [deployment-ops.md](deployment-ops.md) | [deployment-ops.zh.md](deployment-ops.zh.md) |
