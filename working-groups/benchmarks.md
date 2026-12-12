@@ -361,6 +361,37 @@ Its yardstick, chosen on 12 December:
 Status: the bank is ready for a first pass, the starter group against the general group on the 80 tuning tasks
 ([next groups](next-groups.md)).
 
+## Against a bare agent of the same model (12 December)
+
+The founder read operations' gap to GPT-5.6 Sol's row on the incident board as a problem in our harness. To split
+harness from model, a bare agent ran beside the groups on three banks: OpenAI's Codex CLI 0.177.3 as Harbor's own
+`codex` agent (one agent, Codex's prompt and shell, no web search), on the groups' model at maximum effort, with the
+same tasks, graders and limits, launched in the same window as the The One arms on one build. Means of task means;
+held-out parts as sums; list prices of the agent's calls ([lessons](lessons.md), D12).
+
+| Bank | Bare agent, GPT-6.2 Sol | Default team | The group | Reading |
+| --- | --- | --- | --- | --- |
+| ITBench-AA, 24 tuning incidents x 3 | 0.413 | 0.394, 0.400 (two runs) | `site_deployment_ops` 1.18: 0.493, 0.461 | Pooled, 1.18 above bare by 0.064 (8 higher, 2 lower, p 0.055); the default team level |
+| ITBench-AA, 16 held-out x 3 (sums) | 0.609 | 0.594 | 0.667 | The same order |
+| ITBench-AA on GPT-5.6 Sol, 24 tuning x 3 | 0.566, 0.505 (two runs) | | 1.18: 0.569 | Level (+0.034 against both bare runs); held out, bare on GPT-5.6 Sol 0.701 |
+| τ³-bench banking, 21 tuning x 4 (BM25 retrieval) | 0.548 | 0.571 | `customer_service` 0.1.1: 0.524 | Level both ways; ours cost 1.4 to 1.6 times bare a conversation |
+| SpreadsheetBench Verified, 80 tuning x 2 | 0.9125 | 0.9125 | `office_documents` 0.4: 0.9125 | The same on every task; ours slower (4.1 against 2.7 minutes) |
+
+- **Incidents: the model.** GPT-5.6 Sol scores about 0.1 above GPT-6.2 Sol in the bare agent and in 1.18 alike, and
+  on GPT-5.6 Sol the two are level. On all 40 public incidents, by our fixed rules and by a model matcher written to
+  the board's published rules: 1.18 0.563 and 0.521, bare 0.492 and 0.465, bare on GPT-5.6 Sol 0.620 and 0.587. The
+  board lists GPT-5.6 Sol at 56.2 on its 59 incidents (19 of them private), so our bank and matcher sit on its scale.
+- **τ³-bench: the retrieval.** Our bank pins one BM25 search tool; the board's standard rows add dense search and a
+  read-only shell. On BM25 the bare GPT-6.2 Sol agent's 54.8 is level with the board's best model row (55.2) and with
+  our groups.
+- **SpreadsheetBench Verified: the bank.** No general harness passes 0.9125 on its tuning tasks; the last 9% is the
+  seven tasks the 11 December reading traced to the bank and to self-contradicting requests. The board's 99.25 is a
+  product's row with no model or verification stated.
+- **What our harness does cost:** on τ³-bench banking, 1.4 to 1.6 times the bare agent's list cost a conversation at
+  the same passes (Codex runs several knowledge-base searches in one code step; 31 model steps against 42); and about
+  a minute a trial on every bank, the run's wait for 60 quiet seconds before it counts a delivery
+  ([lessons](lessons.md), B9). The list cost a trial was about equal on the incidents and the spreadsheets.
+
 ## Considered and set aside for now
 
 - **Legal**: Harvey LAB (2,010 legal deliverables, MIT, far from saturated: the best GPT model scored about 5% on the
