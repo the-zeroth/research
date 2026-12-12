@@ -388,8 +388,9 @@ held-out parts as sums; list prices of the agent's calls ([lessons](lessons.md),
   seven tasks the 11 December reading traced to the bank and to self-contradicting requests. The board's 99.25 is a
   product's row with no model or verification stated.
 - **What our harness does cost:** on τ³-bench banking, 1.4 to 1.6 times the bare agent's list cost a conversation at
-  the same passes (Codex runs several knowledge-base searches in one code step; 31 model steps against 42); and about
-  a minute a trial on every bank, the run's wait for 60 quiet seconds before it counts a delivery
+  the same passes (Codex runs several knowledge-base searches in one code step; 31 model steps against 42); and,
+  until 12 December, about a minute a trial on every bank, the run's wait for 60 quiet seconds before it counts a
+  delivery; since then a team run waits 15 seconds, measured to cut nothing and score the same
   ([lessons](lessons.md), B9). The list cost a trial was about equal on the incidents and the spreadsheets.
 - **A fix measured here:** a command's printed output now reaches the model as plain text instead of an escaped
   JSON string ([lessons](lessons.md), F16): level on the incidents for 1.18 and the default team and on
