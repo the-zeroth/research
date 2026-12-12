@@ -391,6 +391,9 @@ held-out parts as sums; list prices of the agent's calls ([lessons](lessons.md),
   the same passes (Codex runs several knowledge-base searches in one code step; 31 model steps against 42); and about
   a minute a trial on every bank, the run's wait for 60 quiet seconds before it counts a delivery
   ([lessons](lessons.md), B9). The list cost a trial was about equal on the incidents and the spreadsheets.
+- **A fix measured here:** a command's printed output now reaches the model as plain text instead of an escaped
+  JSON string ([lessons](lessons.md), F16): level on the incidents for 1.18 and the default team and on
+  SpreadsheetBench Verified, at 0.93 to 0.98 times the cost; part of the host since 12 December.
 
 ## Considered and set aside for now
 
