@@ -350,7 +350,9 @@ Its yardstick, chosen on 12 December:
   replaced from the reserve (the held-out part is unchanged): an identity that cannot reach the mailbox its checks
   read; an attendee check met only by inventing an email address (the application makes a user of any address); and
   two of the text-against-number checks. Each was then looked for over all 649 tasks: one, one and twenty
-  ([lessons](lessons.md), G31).
+  ([lessons](lessons.md), G31). Harbor's whole trial path then checked it all again: an untouched run scored 0 on
+  each of the 120 tuning and held-out tasks, with no check query failing, and each of the 42 reference runs, honest
+  alternatives and planted defects among them, came out as it had by hand.
 - **Also found.** In an IT-service task the policy says the system sets priority from impact and urgency, but the
   application does not, and the checks expect the policy's value: an agent has to set it and read it back. Harbor's
   network lock starts only if a probe container starts within 30 seconds; on our loaded host it took 17 to 36, and
