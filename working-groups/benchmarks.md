@@ -20,7 +20,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
 | Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec); first passes (12-13 Dec): 0.4 level with the general group on the held-out tasks at 0.8x the cost, shipped (below) |
-| Computer use on a desktop | new: computer use | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank built (12 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; replays of the makers' runs running (below) |
+| Computer use on a desktop | the computer-use Plugin and its skill, carried by the general group (no group of its own) | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank checked (13 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; 10 of 33 replayed solutions pass; first pass running (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -371,6 +371,11 @@ in the official catalog.
 Computer use, an agent working a desktop's applications and web pages through screenshots, mouse and keyboard, is
 the open frontier among agent benchmarks: OSWorld-Verified is past human level, while its successor is far from it.
 
+Computer use is a capability, not a group: the founder decided on 13 December that it is the computer-use Plugin
+and its skill, which any group installs. OSWorld 2.0 therefore measures the Plugin and its skill with the general
+group as a fixed carrier, and what gets tuned is the Plugin's tool behaviour, its tool descriptions and its skill,
+never a group's prompts, so a gain reaches every group that uses it.
+
 - **The benchmark.** OSWorld 2.0 (XLANG Lab, June 2026; release osworld-v2.1 of 16 September, the makers'
   recommended one): 108 long-horizon tasks on an Ubuntu desktop, a median of about 1.6 hours of skilled human work
   each, across office, media, engineering, scientific and research applications and 31 self-hosted web services
@@ -409,32 +414,42 @@ the open frontier among agent benchmarks: OSWorld-Verified is past human level, 
   and the reference's; one scorer raises on an untouched desktop (in an agent run a missing score counts as 0, as in
   the makers' runner). Replays of the makers' recorded solving runs (51 tasks) check that a pass is reachable here;
   they replay an adaptive run open-loop, on its own timeline, so a failed replay says either that our machine differs
-  or that the run does not replay (a terminal that opened slower, a paste that timed out). On the first environment,
-  before the fixes, 6 of 19 tuning replays completed.
+  or that the run does not replay (a terminal that opened slower, a paste that timed out). Of the 33 tuning replays,
+  10 reach a full pass (office, media, browser and terminal work); the others fail as open-loop replays of
+  adaptive runs do.
 - **What an agent can reach.** A model-free probe from the agent's place found the desktop tools as offered, no task
   file, scoring key or recorded run reachable from the agent's container or from the guest, and the internet through
   our route. The release's image keeps the makers' own shell history in the user's home; we leave the image as the
   makers' agents had it and count, in every agent trial, those whose agent reads a shell history or the home's hidden
   files, read apart (counts only, never the history's content).
-- **How our product connects.** The makers' own hybrid runners put a coding agent inside the virtual machine with
-  its shell and a computer-use tool server; our adapter gives our teams the same: desktop tools over MCP
-  (screenshot, mouse, keyboard, the accessibility tree, a shell on that computer and a way to ask the person),
-  while the task files, the harness and the scoring stay in a separate service whose scoring needs a key the agent
-  never sees. Our computer-use Plugin drives macOS and Windows applications but has no Linux desktop backend, so it
-  does not run here as it is; the built-in browser can attach to the desktop's own Chrome through its debugging
-  port, as it attaches to a person's Chrome, provided it connects by IP address (Chrome refuses a host name there).
-- **The first pass and its reference.** One arm only: the computer-use group on the 72 tuning tasks, on
-  gpt-6.3-astra through our gateway. There is no control arm of our own; the reference is the makers' archived GPT-6
-  Astra run on this release, task by task on the tuning part (sums only on the held-out part), with the public board
-  beside it, and every comparison names what differs: the step limit, the scaffold, the judge model and the network
-  route. A trial whose environment failed before the agent started is run again once, and if it fails again it is
-  listed and left out of both scores. The makers report about 25.5 US dollars a task for GPT-5.5 at list prices,
-  about 1,850 dollars for the tuning part; the real cost is measured on the first trials, which take up to two
-  hours of agent time each.
+- **How the Plugin is served.** The agent gets the computer-use Plugin's own MCP server: its seven tools with their
+  schemas and descriptions, its validation and its result shapes, from a pinned copy of the shipped code, with only
+  the desktop under it replaced by the virtual machine (the Plugin's coordinate adapter, its mouse and keyboard calls
+  run in the guest). On Linux the shipped Plugin is coordinate-only: it reads no accessibility tree and refuses an
+  application target, and the bank keeps that as it is, so a change to the Plugin is measured as it would ship. The
+  Plugin's skill is given to the agent; a shell on that computer and a way to ask the person stay on a second server
+  (in the product the agent's own shell is on the person's computer, and it asks the person directly). The task files,
+  the harness and the scoring stay in a separate service whose scoring needs a key the agent never sees. Running the
+  Plugin's own server inside the guest behind a Linux adapter is a later step, if gains turn out to depend on adapter
+  behaviour. The built-in browser can attach to the desktop's own Chrome through its debugging port, as it attaches to
+  a person's Chrome, provided it connects by IP address (Chrome refuses a host name there).
+- **The first pass and its reference.** One arm only: the general group with the Plugin and its skill on the 72 tuning
+  tasks, on gpt-6.3-astra through our gateway (the judge and the simulated user on the same model). There is no
+  control arm of our own; the reference is the makers' archived GPT-6 Astra run on this release, task by task on the
+  tuning part (sums only on the held-out part), with the public board beside it, and every comparison names what
+  differs: the step limit, the scaffold, the judge model, the network route, the guest's resolver and the Plugin's
+  coordinate-only Linux surface. A trial whose environment failed before the agent started is run again once, and if
+  it fails again it is listed and left out of both scores. After the pass, changes are made one at a time in the
+  Plugin's descriptions, behaviour or skill; one that helps ships as a new version of the Plugin and is checked once
+  on a domain group's matching subset (for example the office group on the office-application tasks). A structure that
+  helps, such as an operator that keeps screenshots out of the lead's context, becomes a role any group can add. The
+  makers report about 25.5 US dollars a task for GPT-5.5 at list prices; trials take up to two hours of agent time
+  each.
 
-Status: the bank is built and checked by untouched runs; the replays of the makers' solving runs on the corrected
-environment are running, and the checker check (a replay cut short must fail, another model's solving run must
-pass) follows them.
+Status: the bank is checked: untouched runs, 10 of 33 tuning replays passing, and a two-task smoke through the
+whole path (one full pass in five minutes, one partial score, the judge and the simulated user answering through
+our gateway). The first pass is running; the held-out replays (sums) and the checker check (a replay cut short
+must fail, another model's solving run must pass) run beside it.
 
 ## Against a bare agent of the same model (12 December)
 
