@@ -255,8 +255,20 @@ passes on the tuning tasks differed on 1 to 3 of the 80, so the differences belo
   something, while 8 of the general group's wrote nothing; HR 6 against 4 of 12), and losses in calendar, mail,
   customer service and chat teams offset it, the same one-item-short shape as the three tuning tasks 0.3 still lost.
   Not shipped ([lessons](lessons.md), C23).
-- **Next:** a reading of the tuning runs only, on the items 0.3 leaves out of multi-item requests, before any new
-  words.
+- **0.4, a setting the request leaves open is not a missing fact: ahead on the tuning tasks, level held out at about
+  0.8 times the cost; shipped.** Reading the tuning runs only, 0.3 had created none of three meetings a request asked
+  for because the request gave no end time: its rule against invented values covered a meeting's length. 0.4 narrows
+  that rule to identifiers, addresses, names and facts about records, and fills a value the request leaves open, which
+  neither the policy nor the records fix, with the application's default, named in the answer. It scored 39 against
+  the general group's 29 of 80 on the tuning tasks (11 tasks higher, 1 lower, sign p 0.003) at 0.78 times the cost.
+  Held out, it passed 33 task-runs against the general group's 34, inside the registered line of 2 behind, at 0.81
+  times the list cost and 0.98 times the minutes; one failed run wrote nothing, against the general group's 8.
+  Before shipping, a live check of the main assistant's routing (25 probes and three back-office requests, twice
+  each, with and without the group) sent a batch of customer refund requests to it: its description named
+  customer-service records. Reworded (0.4.1: the requests of the people who run the company; customers' own requests
+  are customer service), the three back-office requests reached it in 6 of 6 samples and the other probes routed
+  exactly as without it. It ships as 0.4.1, which carries 0.4's measurement, with its task list and page, and is in
+  the official catalog ([lessons](lessons.md), C24, C25).
 
 ## What waits
 
