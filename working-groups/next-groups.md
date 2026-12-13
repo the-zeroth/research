@@ -232,6 +232,32 @@ version 0.1 and stays out of the product until its first measurement.
   the policy and the final records, and reports each numbered change as done, missing or extra (A6); and a reading
   of where the operator loses HR and IT service tasks before any new words.
 
+### First passes (12-13 December)
+
+Every run used gpt-6.3-astra (the founder moved new runs off GPT-6.2 Sol that day), with the general group as the
+control on the same build and the verdict words registered before the first launch. The general group's three
+passes on the tuning tasks differed on 1 to 3 of the 80, so the differences below are the groups', not noise.
+
+- **0.1, the starting structure: level, 25 against 29 of 80, at 0.73x the cost.** Its losses had one shape: in 22 of
+  its 24 failed HR and IT service runs it wrote nothing. Its skill asked it to check the acting person's role, no tool
+  names the signed-in person (each call carries their identity and the application enforces their permissions), and
+  it read the policy's role sections as forbidding every change.
+- **0.2, act for the signed-in person: level, 31 against 30, at 0.77x the cost.** Proving who is asking is no longer
+  a step, and an application's refusal is the permission signal. Failed runs that wrote nothing fell from 22 to 4;
+  IT service rose from 1 to 6 of 13.
+- **0.3, hold an item only when the policy forbids it or an application refuses it: ahead on the tuning tasks.** 0.2
+  still held work for checks these systems cannot give: a confirmation nobody can answer during the run, a permission
+  it tried to verify first, a read-back that came back empty. 0.3 scored 34 against 30, then 36 against 29 in a
+  confirming pair (10 tasks higher, 3 lower, sign p 0.046); pooled, 17 higher and 6 lower (p 0.017), at 0.8 to 0.9
+  times the minutes and about 0.76 times the cost.
+- **Held-out final check: not passed.** On the 40 held-out tasks run twice, 0.3 passed 31 task-runs and the general
+  group 34; the registered line allowed 2 behind. The refusal fix held there (every failed run of 0.3 wrote
+  something, while 8 of the general group's wrote nothing; HR 6 against 4 of 12), and losses in calendar, mail,
+  customer service and chat teams offset it, the same one-item-short shape as the three tuning tasks 0.3 still lost.
+  Not shipped ([lessons](lessons.md), C23).
+- **Next:** a reading of the tuning runs only, on the items 0.3 leaves out of multi-item requests, before any new
+  words.
+
 ## What waits
 
 - Repeats on every bank, then each new version beside its control (rules above), then the held-out parts, read as

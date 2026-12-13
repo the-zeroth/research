@@ -19,7 +19,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction is in our own words (below) |
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
-| Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec): 80 tuning and 40 held-out tasks, checked without any model (below) |
+| Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec); first passes (12-13 Dec): 0.3 ahead of the general group on the tuning tasks, level on the held-out ones at 0.8x the cost (below) |
 | Computer use on a desktop | new: computer use | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank built (12 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; replays of the makers' runs running (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
@@ -359,8 +359,9 @@ Its yardstick, chosen on 12 December:
   network lock starts only if a probe container starts within 30 seconds; on our loaded host it took 17 to 36, and
   every trial of a job whose probe missed stops before any container starts. Such a job is void and is run again.
 
-Status: the bank is ready for a first pass, the starter group against the general group on the 80 tuning tasks
-([next groups](next-groups.md)).
+Status: first passes ran on 12-13 December ([next groups](next-groups.md)). Back-office 0.3 led the general group on
+the tuning tasks (pooled over two pairs, 17 tasks higher and 6 lower) and missed its held-out final check by one
+task-run (31 against 34 of 80, the line allowing 2), at about 0.8 times the cost; it is not shipped.
 
 ## Computer use: OSWorld 2.0 (12 December)
 
