@@ -20,7 +20,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
 | Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
 | Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec); first passes (12-13 Dec): 0.4 level with the general group on the held-out tasks at 0.8x the cost, shipped (below) |
-| Computer use on a desktop | the computer-use Plugin and its skill, carried by the general group (no group of its own) | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank checked (13 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; 10 of 33 replayed solutions pass; first pass running (below) |
+| Computer use on a desktop | the computer-use Plugin and its skill, carried by the general group (no group of its own) | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank checked (13 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; 10 of 33 replayed solutions pass; first pass paused by a model-route outage (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -446,10 +446,14 @@ never a group's prompts, so a gain reaches every group that uses it.
   makers report about 25.5 US dollars a task for GPT-5.5 at list prices; trials take up to two hours of agent time
   each.
 
-Status: the bank is checked: untouched runs, 10 of 33 tuning replays passing, and a two-task smoke through the
-whole path (one full pass in five minutes, one partial score, the judge and the simulated user answering through
-our gateway). The first pass is running; the held-out replays (sums) and the checker check (a replay cut short
-must fail, another model's solving run must pass) run beside it.
+Status: the bank is checked (13 December). Untouched runs complete nothing; 10 of 33 tuning replays pass, and 4 of
+16 scored held-out replays; a replay cut short at three quarters of its steps fails in 5 of 6 (the sixth had finished
+its work and spent its last quarter re-checking its answer), and another model's recorded solving run passes 3 of 6
+(replays that cannot react to the screen are fragile); a two-task smoke ran the whole path (one full pass in five
+minutes, one partial score, the judge and the simulated user answering through our gateway). The first pass started
+on 13 December, and our model route went down that morning after four tasks had finished (one full pass among
+them). The trials it cut off are void under the rule registered before the first run, and the pass resumes when the
+route serves again.
 
 ## Against a bare agent of the same model (12 December)
 
