@@ -23,6 +23,11 @@ or was structure never explored in those domains?
   for the author's own pass with the same questions (A25), and the customer-service researcher passed 0.357 against
   0.556 in a partial read (A24). The researcher did what it was built for, halving the required documents never
   retrieved, and the group still decided as before.
+- **A sixth, measured live on GPT-6.3 Astra on 15 December, did not either (A26).** The coding group first wrote a
+  reproduction, then three solvers of the same model each wrote a change with a different strategy, and a script
+  picked one by tests. It solved 145 of 219 against the general group's 144, at 2.2 times the cost. Graded
+  afterwards, the three candidates were right or wrong together in 198 of 217 trials, so even a perfect pick would
+  have reached 151, and none of the 183 candidates on the tasks no arm ever solved passed.
 - What it says about our domains: a second agent pays when it brings something the first lacks (other options,
   outside criteria, knowledge the first model does not have). A second reading of the same material by the same
   model does not, and neither does more of what the first agent can already reach. The failures left in these groups
@@ -45,7 +50,7 @@ researcher in all 48 conversations read (95 researchers, one to five a conversat
 | --- | --- | --- | --- | --- |
 | Office documents | SpreadsheetBench 2 Verified | Debugging: faults missed, and unasked edits that break a passing fix. Build tasks: models and templates built wrong the same way in most attempts | A second, separate audit, delivering only the fixes both audits make; three builds and the most-agreeing one picked; an executable check for error values | A21, A22: neutral, not built |
 | Customer service | τ³-bench banking | Required knowledge-base documents never retrieved (about 180 of 812 in the 4 December runs); wrong choices with the facts in view | A researcher that only searches the knowledge base while the lead serves | A24: harmful in a partial read, not kept |
-| Coding | SWE-rebench | Changes that remove or alter behaviour the request did not ask to change | A maintainer reviewer with a fresh context (the coding group's own arm); three attempts and the one that keeps the project's existing tests passing | Reviewer: A25, harmful, not kept. Pick among attempts: A23, neutral, not built |
+| Coding | SWE-rebench | Changes that remove or alter behaviour the request did not ask to change | A maintainer reviewer with a fresh context (the coding group's own arm); three attempts and the one that keeps the project's existing tests passing; one reproduction, three solvers with different strategies and a pick by tests | Reviewer: A25, harmful, not kept. Pick among attempts: A23, neutral, not built. Three solvers: A26, neutral, not shipped |
 | Data analysis | DA-Code | 26.55 of 29.55 lost tuning points are answer-key defects and readings no runtime signal separates | None: any selection among attempts can recover at most 1.0 point (0.0125) | Not tried |
 | General group | V1, Terminal-Bench, SWE-rebench | (software work) | Measured before: A1, A2, A14 | One owner holds |
 
@@ -96,6 +101,20 @@ versions, picking an attempt whose existing tests all pass gained +0.009, +0.000
 solving attempt when there was one would gain at most +0.027 to +0.055. That is too little for a structure that
 triples a task's cost.
 
+**Coding, three solvers and a pick by tests (A26, the coding group's own measurement).** A23 found too little
+disagreement among attempts of one version to pick from; this version tried to create it by strategy. The engineer
+first wrote a reproduction of the fault. Three solvers of the same model then each wrote a change in their own copy
+of the repository: the smallest change, a fix at the root cause, and tests written first. A script with no model ran
+the reproduction and the project's tests on each candidate and picked one, falling back to the fewest changed lines;
+the engineer delivered it. Run on GPT-6.3 Astra side by side with the general group and the shipped coding group with
+one rule fixed, three runs of the 73 tuning tasks each, it solved 145 of 219 against 144 and 143, at 2.2 times the
+general group's cost and a median 8.8 minutes against 4.9. Every candidate was kept and graded afterwards. The three
+were right or wrong together in 198 of 217 trials. The reproduction told them apart in 27, and the fallback to the
+fewest changed lines, which favours the weakest strategy, decided 94% of the picks. A perfect pick would have solved
+151, always taking the root-cause solver's change 146, a random pick 142. On the 21 tasks no arm solved in nine
+runs, none of the 183 candidates passed. Different instructions did not make three copies of the model reach the
+tasks a single agent misses.
+
 ## When structure helps in our domains
 
 1. **A second agent pays when it brings what the first lacks:** other options (A4), outside criteria (A6, A9),
@@ -108,6 +127,8 @@ triples a task's cost.
    attempts disagree: 7 of 32 office debugging tasks, 14 of 48 build tasks, 4 to 7 of 73 coding tasks, 1.0 point
    of data analysis. Rules that pick by agreement favour the majority, which is right where one attempt already
    is. Even a check that is right whenever attempts differ (coding's existing tests) has little to pick from.
+   Asking the attempts for different strategies did not create disagreement: three coding solvers split on 19 of
+   217 trials (A26).
 3. **Screen offline first.** Where the work leaves a file a checker grades, recorded attempts can be merged or picked
    and graded again without a model call. Both office structures were settled that way in a few hours of grading.
    Only a structure that changes the work itself (a conversation, a search) needs a live pair.
