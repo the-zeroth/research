@@ -17,8 +17,8 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Spreadsheets and office documents | new: office documents | **SpreadsheetBench Verified**: 400 expert-verified spreadsheet tasks from real forum requests, cell values checked after recalculation; CC BY-SA 4.0 | GDPval gold set: 220 deliverables across 44 occupations (documents, slides; judged) | Bank ready: 80 tuning and 40 held-out tasks |
 | Customer service | new: customer service | **τ³-bench**: 375 conversations under a written policy in airline, retail, telecom and banking, judged on the final database state; MIT | EnterpriseOps-Gym customer and IT service domains: SQL checks on the final state, no simulated user; Apache-2.0 | Bank ready: 80 tuning and 40 held-out conversations; the simulated customer's and the judge's model and account are the founder's choice |
 | Deployment and operations | `site_deployment_ops` | **ITBench-AA public SRE set**: 40 offline Kubernetes incident snapshots; the root-cause entities an agent names are matched against ground-truth groups (the official grader matches names with a model, ours with fixed rules from its grading prompt); data CC BY 4.0 | DevOps-Gym: 733 build, monitoring and fix tasks | Bank ready: 24 tuning and 16 held-out incidents; our own list stays as its gap set; the instruction is in our own words (below) |
-| Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use |
-| Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1: held out, 46 of 74 resolved as the general group, at 0.86x its time and 0.85x its cost (below) |
+| Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use; on its page with SWE-rebench since 16 Dec |
+| Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1; retired (16 Dec): on GPT-6.3 Astra the general group resolved as many or more, and SWE-rebench now measures the general group (below) |
 | Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec); first passes (12-13 Dec): 0.4 level with the general group on the held-out tasks at 0.8x the cost, shipped (below) |
 | Computer use on a desktop | the computer-use Plugin and its skill, carried by the general group (no group of its own) | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank checked (13 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; 10 of 33 replayed solutions pass; first pass paused by a model-route outage (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
@@ -301,6 +301,14 @@ repository, gets its own yardstick, chosen on 7 December:
   named the group (C19), and from the same day because the assistant chooses each group by its description, which
   says so (C20). Until then its text gave all code to the general group, and in a replay of the assistant's
   decisions the coding group got none of it ([lessons](lessons.md)).
+- **Retired (16 December).** On GPT-6.3 Astra the general group resolved as many tasks as the coding group or
+  more: held out, 53 against 50 of 74; on one build, 144 of 219 tuning runs against 145 for coding 0.7 (three
+  solvers and a pick by tests, at 2.2 times the cost; A26) and 143 for 0.1.2. No version or structure reached any
+  of the 21 tasks every arm missed. The founder retired the group: its files left both Spaces for the archive, from
+  which it can be restored, its official share was taken down, and code work goes to the general group (a live check
+  of the main assistant's routing sent all ten code requests there). The general group's page now shows SWE-rebench
+  beside Terminal-Bench 4.1: the 37 held-out tasks at 71.6% (the board's best entry, Fable 5, 64.5% over all 111) and
+  the other 73 at 65.8%; it was tuned on neither.
 
 ## Back-office operations: EnterpriseOps-Gym (12 December)
 
