@@ -20,7 +20,7 @@ licence allows tuning a commercial product's prompts and workflows on its tuning
 | Software development | `polished_software_dev` | **Terminal-Bench 4.1**: 66 tasks, already our yardstick | SWE-rebench: tasks refreshed from new GitHub activity | In use; on its page with SWE-rebench since 16 Dec |
 | Code changes in a repository | new: coding | **SWE-rebench, July 2026 window**: 111 issue-resolution tasks from 65 repositories in Go, Java, Python, Rust and TypeScript, graded by each repository's own tests; CC BY 4.0 | Our own software list (changes in The One's own code) | Shipped (8 Dec) at 0.1; retired (16 Dec): on GPT-6.3 Astra the general group resolved as many or more, and SWE-rebench now measures the general group (below) |
 | Company back-office work | new: back-office operations | **EnterpriseOps-Gym**: 1,150 expert tasks in eight enterprise applications (HR, IT service, customer service, mail, calendar, chat teams, drive, and across two), SQL checks on the final state, no judge; 649 public; Apache-2.0 | APEX-Agents: 480 professional-services tasks, judged by a model against rubrics (later) | Bank ready (12 Dec); first passes (12-13 Dec): 0.4 level with the general group on the held-out tasks at 0.8x the cost, shipped (below) |
-| Computer use on a desktop | the computer-use Plugin and its skill, carried by the general group (no group of its own) | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank checked (13 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; 10 of 33 replayed solutions pass; first pass paused by a model-route outage (below) |
+| Computer use on a desktop | the computer-use Plugin and its skill, carried by the general group (no group of its own) | **OSWorld 2.0** (release osworld-v2.1): 108 long-horizon tasks on an Ubuntu desktop across office, creative, engineering and research applications and 31 self-hosted web services; weighted checkpoints, binary and partial scores; Apache-2.0, task files gated against leakage | OSWorld-Verified (past human level) | Bank checked (13 Dec): 72 tuning and 36 held-out tasks; an untouched run completes none; 10 of 33 replayed solutions pass; first pass (16 Dec): 31 of 72 tuning tasks complete against 24 for the makers' GPT-6 Astra run (below) |
 | Front-end design | `frontend_design_studio` | none reproducible (the leading board is human votes) | | Our own lists and blind judging |
 | Writing, marketing, video | none yet | none credible: every writing set found is judged by a model, and no marketing or video set has a public, reproducible release | | Our own tasks when such a group starts |
 
@@ -447,21 +447,40 @@ never a group's prompts, so a gain reaches every group that uses it.
   tuning part (sums only on the held-out part), with the public board beside it, and every comparison names what
   differs: the step limit, the scaffold, the judge model, the network route, the guest's resolver and the Plugin's
   coordinate-only Linux surface. A trial whose environment failed before the agent started is run again once, and if
-  it fails again it is listed and left out of both scores. After the pass, changes are made one at a time in the
+  it fails again it is listed and left out of both scores; a trial whose scoring failed for a defect of our own setup
+  is run again once the defect is fixed. After the pass, changes are made one at a time in the
   Plugin's descriptions, behaviour or skill; one that helps ships as a new version of the Plugin and is checked once
   on a domain group's matching subset (for example the office group on the office-application tasks). A structure that
   helps, such as an operator that keeps screenshots out of the lead's context, becomes a role any group can add. The
   makers report about 25.5 US dollars a task for GPT-5.5 at list prices; trials take up to two hours of agent time
   each.
 
-Status: the bank is checked (13 December). Untouched runs complete nothing; 10 of 33 tuning replays pass, and 4 of
-16 scored held-out replays; a replay cut short at three quarters of its steps fails in 5 of 6 (the sixth had finished
-its work and spent its last quarter re-checking its answer), and another model's recorded solving run passes 3 of 6
-(replays that cannot react to the screen are fragile); a two-task smoke ran the whole path (one full pass in five
-minutes, one partial score, the judge and the simulated user answering through our gateway). The first pass started
-on 13 December, and our model route went down that morning after four tasks had finished (one full pass among
-them). The trials it cut off are void under the rule registered before the first run, and the pass resumes when the
-route serves again.
+Status: the first pass is complete (16 December). The bank was checked on 13 December: untouched runs complete
+nothing; 10 of 33 tuning replays pass, and 4 of 16 scored held-out replays; a replay cut short at three quarters of
+its steps fails in 5 of 6 (the sixth had finished its work and spent its last quarter re-checking its answer), and
+another model's recorded solving run passes 3 of 6 (replays that cannot react to the screen are fragile). A
+model-route outage from 13 to 15 December cut most of the first attempt; the trials it cut were void under the rule
+registered before the first run and ran again.
+
+- **The first pass.** On the 72 tuning tasks the general group with the Plugin and its skill completes 31 (43.1%),
+  against 24 (33.3%) for the makers' GPT-6 Astra run at maximum effort on the same tasks. Both complete 18, ours
+  alone 13, theirs alone 6, so on 72 tasks the lead is not significant (sign test p 0.167). The mean partial score is
+  0.777 against 0.709. Our agent's calls cost a median of 18.9 US dollars a task at list prices (10.3 on the tasks it
+  completed), and a task took a median of 28 minutes.
+- **Scoring defects of ours, found in the results.** Every trial was read before the numbers were trusted, and that
+  found defects no untouched run or replay reaches, because they sit on scoring paths that only an agent's output
+  opens ([lessons](lessons.md), G34). Our verifier read a checkpoint's score as the task's where a scorer reports
+  nested scores, so three tasks at 0.94 to 0.97 read as complete. A CAD scorer needs FreeCAD on the scoring host, and
+  its 180-second CPU limit, summed over threads, ran out in six seconds on our 32 cores. Two video scorers re-render
+  the agent's project with melt, which the release's disk image ships inside a Shotcut AppImage rather than where the
+  scorers look; one scored 0 for it, the other raised. A judge was sent two 5760 by 25992 pixel screenshots as they
+  were, which our route could not carry, where the makers' Claude client shrinks judge images to Claude's limits
+  first. Each is fixed in our setup: the three misread tasks now count the scorer's own total, the judge's images go
+  through the makers' own shrinking, and the five tasks whose scoring had failed ran again. A sweep of every scorer's
+  host programs and modules found nothing else. Read the way the rule registered before the first run reads, without
+  those reruns, the pass completes 30 of 72.
+- **No history reads.** No trial read the shell history that ships in the release's image (the check registered
+  before the first run).
 
 ## Against a bare agent of the same model (12 December)
 
