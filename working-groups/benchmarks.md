@@ -481,6 +481,25 @@ registered before the first run and ran again.
   those reruns, the pass completes 30 of 72.
 - **No history reads.** No trial read the shell history that ships in the release's image (the check registered
   before the first run).
+- **The first Plugin change (16 December).** It answers each action on the screen-coordinate desktop with the screen
+  after it, so the agent needs no separate look. On the six tuning tasks that only the makers' run completes, it
+  completed three (the first pass none), and by its registered rule it was widened to all 72. That run stopped after 36
+  tasks, when its requests strained the shared model route (next point). Judged on those 36 against the first pass on
+  the same tasks: 17 complete in both (two gained, two lost; sign test p 1.0), a mean partial score of 0.773 against
+  0.730 and 11% fewer model calls, but a median task took 32.3 minutes against 24.6 and list cost was 1.09 times. By the
+  rule registered before the run, which wants completions level with minutes or cost lower, or completions up with
+  neither worse, it does not ship ([lessons](lessons.md), F17). Its cost is the cache: an image stays in an agent's
+  requests for ten replies and then leaves from the middle of the prompt, so a screen on every action breaks the cache
+  on most calls (E15); the cache-read share fell from 70.6% to 63.6% and a call cost 22% more.
+- **Requests too large for the route.** Screenshots went to the model as full-resolution PNG: a median of 0.22 MB but up
+  to 3.4 MB on busy screens, so a stretch of actions with ten of them in each request carried 26 to 45 MB. An image
+  costs the model about 1,100 tokens whatever its bytes, so a route's limit on a request's size comes long before any
+  token limit ([lessons](lessons.md), E16). One task's agent also viewed dozens of its own full-size screenshots at once
+  and sent requests past the route's 64 MB limit, and the host sent each rejected request again unchanged; the first
+  pass's run of that task had done the same before the change. Next, before tuning goes on: each screenshot goes out as
+  the smaller of PNG and JPEG (quality 90, full colour, full resolution, so coordinates stay screen pixels). On the
+  2,031 screens of these runs the 90th percentile falls from 1.97 to 0.54 MB and the largest from 3.4 to 0.94 MB, and
+  text read back by OCR at the size the model sees stays within 1.5 points of a near-lossless copy.
 
 ## Against a bare agent of the same model (12 December)
 
