@@ -29,7 +29,7 @@ won on the tasks it was designed on, tied or lost elsewhere. *Neutral*: within t
    lever kept its gain and cost nothing (B1, C3).
 4. **Words that name a step of the workflow leak** into other decisions (C4). Write a rule in terms of what is
    measured, not of who does what next.
-5. **Structure and artifacts move work; sentences seldom do** (A4, A5, C6). Pass artifacts between roles, not
+5. **Structure and artifacts move work; sentences seldom do** (A4, A5, C6, H4). Pass artifacts between roles, not
    descriptions of them.
 6. **Copies of the same model add cost, not information** (A7, A21, A25, A26). Another model helps only when it knows
    something the first does not (A8); more of what the agent can already reach does not help either (A24).
@@ -227,6 +227,7 @@ won on the tasks it was designed on, tied or lost elsewhere. *Neutral*: within t
 | H1 | The person picks among options | Front-end | Asked for three directions, the team sketched three and picked the conventional one each time; one sentence from outside the team picking a direction beat two rounds of an art director's notes. On whole sites the pick's effect stayed within the judges' noise | Held on pictures; not shown on sites |
 | H2 | How the assistant hands work back | Follow-through bench | Follow-through 18 of 21 before and after; the rubric score of the hand-back rose from 0.49 to 0.88 | Held, shipped |
 | H3 | Asking the person | Front-end | A direction skill that asks the person to pick worked only after the lead's profile stopped telling it to ask only when unavoidable (C9) | Rule: a group's ask step and its profile must agree |
+| H4 | The steps of a request written down as a list, and the assistant sent on to the next one | Next-step bench | When one request held several pieces of work, the assistant told the person the first result and stopped; a sentence in its instructions about looking for the next step had moved nothing in real use (none of 13 deliveries). Now it writes the steps as a checklist on the matter's board, a delivery that meets its step sends it on to the next one in the same turn, the person's accept wakes it while a step is left, and a step of another kind goes to the group made for that kind. Five situations, three runs each on GPT-6.3 Astra at medium effort, with the groups played by a script: 15 of 15 against 9 of 15. An analysis and then slides from one request, 3 of 3 against 1 of 3 (the slides had gone to the data analysis group too); a step left after the person accepts a first version, 3 of 3 against 0 of 3; a request of another kind after a finished one, 3 of 3 against 2 of 3; an open goal and a request for one thing, 3 of 3 in both versions. Model calls were 395 against 333, nearly all of the difference where the old version had stopped, at 1.15 times the list price. The grading rules were corrected after the records were read, and both versions graded again by them. Follow-through on a single delivery (H2) stayed good, 14 of 14, and so did routing: 49 of 50 live samples fitted, and the one miss, refund requests in a table, the released version makes too | Local: scripted groups and three runs a situation; real use not measured yet |
 
 ## Adding a row
 
